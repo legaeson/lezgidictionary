@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ru" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Словарь</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#059669" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+
+  <!-- Google Fonts: Noto Sans (IPA & Cyrillic) и JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"Noto Sans"', 'monospace'],
+            ipa: ['"Noto Sans"', '"JetBrains Mono"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .ipa-text {
+      font-family: "Noto Sans", "JetBrains Mono", sans-serif;
+      font-feature-settings: "kern" 1, "liga" 0;
+      letter-spacing: 0.01em;
+    }
+    .dict-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 130px;
+      contain: layout style;
+    }
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: #10b981 transparent;
+    }
+    html.dark {
+      scrollbar-color: #059669 #020617;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(5, 150, 105, 0.75);
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.35);
+    }
+    html.dark ::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 185, 129, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Тост-уведомления -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Основной контент -->
+  <main class="flex-1 w-full flex flex-col">
+
+    <!-- Экран просмотра отсылки (не затирает поиск и позицию списка) -->
+    <section id="ref-view" class="hidden flex-1">
+      <div class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <button id="btn-ref-back" type="button" onclick="goBackReference()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+              </svg>
+              <span id="ui-ref-back">Назад</span>
+            </button>
+            <div id="ref-breadcrumbs" class="flex flex-wrap items-center gap-1 text-xs text-slate-500 dark:text-slate-400"></div>
+          </div>
+          <button id="btn-ref-close" type="button" onclick="closeAllReferences()"
+            class="hidden text-xs text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors">
+            К списку
+          </button>
+        </div>
+      </div>
+
+      <div id="ref-card-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5"></div>
+    </section>
+
+    <!-- Основной список (закреплённый поиск сверху + прокручиваемый контент под ним) -->
+    <div id="list-view" class="flex-1 flex flex-col">
+
+      <!-- Закреплённая панель поиска -->
+      <section id="search-sticky-bar" class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <label for="dict-search" id="ui-search-label" class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                Поиск по словарю (лезгинский / русский)
+              </label>
+              <span id="ui-total-badge" class="px-2 py-0.5 text-xs font-mono rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">
+                0
+              </span>
+            </div>
+            <button id="btn-clear-search" type="button" onclick="clearSearch()"
+              class="text-xs text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors">
+              Сбросить поиск
+            </button>
+          </div>
+
+          <!-- Поле поиска -->
+          <div class="relative">
+            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+              </svg>
+            </div>
+            <input id="dict-search" type="text" autocomplete="off" spellcheck="false"
+              placeholder="Введите слово на лезгинском (салам, кӀвал, salam) или русском (привет, дом)..."
+              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/70 pl-10 pr-10 py-2.5 text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all" />
+            <button id="btn-clear-x" type="button" onclick="clearSearchInputOnly()" title="Очистить"
+              class="hidden absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Панель быстрого ввода лезгинских букв и диграфов -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="ui-insert-label" class="text-xs text-slate-400 dark:text-slate-500 mr-1">Вставить:</span>
+            <button type="button" onclick="insertAtSearch('Ӏ')" title="Палочка (Ӏ)" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition-colors">Ӏ</button>
+            <button type="button" onclick="insertAtSearch('уь')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">уь</button>
+            <button type="button" onclick="insertAtSearch('гъ')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">гъ</button>
+            <button type="button" onclick="insertAtSearch('гь')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">гь</button>
+            <button type="button" onclick="insertAtSearch('къ')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">къ</button>
+            <button type="button" onclick="insertAtSearch('кь')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">кь</button>
+            <button type="button" onclick="insertAtSearch('хъ')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">хъ</button>
+            <button type="button" onclick="insertAtSearch('хь')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">хь</button>
+            <button type="button" onclick="insertAtSearch('кӀ')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">кӀ</button>
+            <button type="button" onclick="insertAtSearch('пӀ')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">пӀ</button>
+            <button type="button" onclick="insertAtSearch('тӀ')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">тӀ</button>
+            <button type="button" onclick="insertAtSearch('цӀ')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">цӀ</button>
+            <button type="button" onclick="insertAtSearch('чӀ')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">чӀ</button>
+          </div>
+
+          <!-- Фильтры и счётчик -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <button id="btn-examples-only" type="button" onclick="toggleExamplesOnly()" aria-pressed="false"
+              class="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all">
+              <span id="examples-check-box" class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors">
+                <svg id="examples-check-icon" class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                </svg>
+              </span>
+              <span id="ui-examples-only">Только с примерами</span>
+            </button>
+
+            <div id="ui-match-stats" class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              Загрузка словаря...
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Прокручиваемая область под поиском -->
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+
+        <!-- Алфавитный указатель от А до Я -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-3.5 sm:p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="ui-alpha-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              Алфавит (А — Я)
+            </span>
+          </div>
+          <div id="alphabet-bar" class="flex flex-wrap gap-1"></div>
+        </section>
+
+        <!-- Список карточек словаря -->
+        <section id="results-list" class="space-y-3.5"></section>
+
+        <!-- Индикатор подгрузки при прокрутке -->
+        <div id="load-more-wrap" class="hidden flex flex-col items-center gap-2 py-4">
+          <button id="btn-load-more" type="button" onclick="loadMore()"
+            class="px-4 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400 dark:hover:border-emerald-700 text-slate-700 dark:text-slate-200 shadow-sm transition-colors">
+            Показать ещё
+          </button>
+          <div id="scroll-sentinel" class="h-2 w-full"></div>
+        </div>
+
+        <!-- Пустое состояние -->
+        <div id="empty-state" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-10 text-center space-y-2">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center font-mono text-xl">
+            ∅
+          </div>
+          <h3 id="ui-empty-title" class="text-base font-semibold text-slate-800 dark:text-slate-100">
+            Ничего не найдено
+          </h3>
+          <p id="ui-empty-desc" class="text-sm text-slate-500 dark:text-slate-400">
+            Попробуйте изменить запрос или сбросить фильтр по букве.
+          </p>
+        </div>
+
+      </div>
+
+    <!-- Конец основного списка -->
+    </div>
+
+  </main>
+
+  <!-- Подвал с настройками языка и темы -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 py-4 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="ui-footer-left">Лезгинско-русский словарь</span>
+        <span class="text-slate-300 dark:text-slate-700">·</span>
+        <span id="ui-footer-right" class="font-mono">lez → rus · [...]</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Переключатель языка (по умолчанию по устройству) -->
+        <div class="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200/80 dark:border-slate-700/80" role="group" aria-label="Interface language">
+          <button id="lang-btn-ru" type="button" onclick="setUiLang('ru', true)"
+            class="px-2 py-0.5 text-[11px] font-semibold rounded-md transition-all bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
+            RU
+          </button>
+          <button id="lang-btn-en" type="button" onclick="setUiLang('en', true)"
+            class="px-2 py-0.5 text-[11px] font-semibold rounded-md transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            EN
+          </button>
+        </div>
+
+        <!-- Переключатель темы (Авто / Светлая / Тёмная) -->
+        <div class="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200/80 dark:border-slate-700/80" role="group" aria-label="Theme">
+          <button id="theme-btn-auto" type="button" onclick="setThemeMode('auto')"
+            class="px-2 py-0.5 text-[11px] font-medium rounded-md transition-all bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
+            Авто
+          </button>
+          <button id="theme-btn-light" type="button" onclick="setThemeMode('light')" title="Светлая"
+            class="p-1 rounded-md transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </button>
+          <button id="theme-btn-dark" type="button" onclick="setThemeMode('dark')" title="Тёмная"
+            class="p-1 rounded-md transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Данные словаря (генерируется build_dictionary.py) -->
+  <script src="dictionary_data.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. ЛОКАЛИЗАЦИЯ ИНТЕРФЕЙСА (RU / EN)
+    // =========================================================================
+    const I18N = {
+      ru: {
+        pageTitle: "Словарь",
+        title: "Словарь",
+        themeTooltip: "Переключить тему",
+        searchLabel: "Поиск по словарю (лезгинский / русский)",
+        clearSearch: "Сбросить поиск",
+        searchPlaceholder: "Введите слово на лезгинском (салам, кӀвал, salam) или русском (привет, дом)...",
+        insertLabel: "Вставить:",
+        examplesOnly: "Только с примерами",
+        alphaLabel: "Алфавит (А — Я)",
+        allLetters: "Все",
+        examplesHeading: "Примеры употребления",
+        emptyTitle: "Ничего не найдено",
+        emptyDesc: "Попробуйте изменить запрос или сбросить фильтр по букве.",
+        loadMore: (rem) => `Показать ещё (осталось ${rem.toLocaleString("ru-RU")})`,
+        showingStats: (shown, total) => `Найдено: ${shown.toLocaleString("ru-RU")} из ${total.toLocaleString("ru-RU")}`,
+        refBack: "Назад",
+        refClose: "К списку",
+        themeAuto: "Авто",
+        themeLight: "Светлая тема",
+        themeDark: "Тёмная тема",
+        loading: "Загрузка словаря...",
+        dataMissing: "Файл dictionary_data.js не найден. Запустите build_dictionary.py.",
+        footerLeft: "Лезгинско-русский словарь",
+        footerRight: "lez → rus · [...]"
+      },
+      en: {
+        pageTitle: "Dictionary",
+        title: "Dictionary",
+        themeTooltip: "Toggle theme",
+        searchLabel: "Multilingual search (Lezgian / Russian / English)",
+        clearSearch: "Reset search",
+        searchPlaceholder: "Type in Lezgian (салам, кӀвал, salam), Russian or English (hello, house)...",
+        insertLabel: "Insert:",
+        examplesOnly: "With examples only",
+        alphaLabel: "Alphabet (А — Я)",
+        allLetters: "All",
+        examplesHeading: "Usage examples",
+        emptyTitle: "No entries found",
+        emptyDesc: "Try a different query or clear the letter filter.",
+        loadMore: (rem) => `Load more (${rem.toLocaleString("en-US")} left)`,
+        showingStats: (shown, total) => `Found: ${shown.toLocaleString("en-US")} of ${total.toLocaleString("en-US")}`,
+        refBack: "Back",
+        refClose: "Back to list",
+        themeAuto: "Auto",
+        themeLight: "Light theme",
+        themeDark: "Dark theme",
+        loading: "Loading dictionary...",
+        dataMissing: "dictionary_data.js not found. Please run build_dictionary.py.",
+        footerLeft: "Lezgian-English dictionary",
+        footerRight: "lez → eng · [...]"
+      }
+    };
+
+    const ALPHABET = [
+      "А","Б","В","Г","Д","Е","Ё","Ж","З","И","Й","К","Л","М","Н","О","П",
+      "Р","С","Т","У","Ф","Х","Ц","Ч","Ш","Щ","Ъ","Ы","Ь","Э","Ю","Я"
+    ];
+
+    const PAGE_SIZE = 30;
+
+    const state = {
+      uiLang: "ru",
+      themeMode: "auto", // 'auto' | 'light' | 'dark'
+      letter: "",      // '' = all, or 'А'..'Я'
+      query: "",
+      examplesOnly: false,
+      visibleCount: PAGE_SIZE,
+      entries: [],
+      wordMap: new Map(),
+      filtered: [],
+      letterCounts: {},
+      refStack: [],
+      savedScrollY: 0,
+      isLoadingMore: false
+    };
+
+    let searchTimer = null;
+
+    // =========================================================================
+    // 2. НОРМАЛИЗАЦИЯ И ИНДЕКСАЦИЯ ДЛЯ ДВУЯЗЫЧНОГО ПОИСКА
+    // =========================================================================
+    function normalizeQuery(str) {
+      if (!str) return "";
+      let s = str.replace(/I/g, "Ӏ").replace(/ӏ/g, "Ӏ");
+      s = s.replace(/(?<=[А-Яа-яЁёӀ])1|1(?=[А-Яа-яЁёӀ])/g, "Ӏ");
+      let out = "";
+      for (const ch of s) {
+        out += ch === "Ӏ" ? "Ӏ" : ch.toLowerCase();
+      }
+      return out.trim().replace(/\s+/g, " ");
+    }
+
+    function prepareEntries(raw) {
+      const counts = {};
+      for (const ch of ALPHABET) counts[ch] = 0;
+
+      const prepared = raw.map((item) => {
+        const w = item.w || "";
+        const l = (item.l || "").toLowerCase();
+        const defs = Array.isArray(item.d) ? item.d : [];
+        const defsEn = Array.isArray(item.de) ? item.de : [];
+        const exs = Array.isArray(item.e) ? item.e : [];
+
+        // Первая буква для алфавита А-Я
+        let first = "";
+        for (const ch of w) {
+          const up = ch === "Ӏ" ? "Ӏ" : ch.toUpperCase();
+          if (ALPHABET.includes(up)) {
+            first = up;
+            break;
+          }
+        }
+        if (first) counts[first] = (counts[first] || 0) + 1;
+
+        const defsLower = defs.map(d => d.toLowerCase());
+        const defsEnLower = defsEn.map(d => d.toLowerCase());
+        const defsAllLower = defsLower.concat(defsEnLower);
+        const defsJoined = defsAllLower.join(" | ");
+        const exJoined = exs.map(pair => `${pair[0] || ""} ${pair[1] || ""} ${pair[2] || ""}`.toLowerCase()).join(" | ");
+
+        return {
+          w,
+          n: item.n || "",
+          p: item.p || "",
+          l,
+          g: item.g || "",
+          d: defs,
+          de: defsEn,
+          e: exs,
+          _first: first,
+          _defsLower: defsAllLower,
+          _defsJoined: defsJoined,
+          _exJoined: exJoined
+        };
+      });
+
+      state.letterCounts = counts;
+      const wMap = new Map();
+      for (const item of prepared) {
+        if (!wMap.has(item.w)) wMap.set(item.w, item);
+      }
+      state.wordMap = wMap;
+      return prepared;
+    }
+
+    // =========================================================================
+    // 3. ФИЛЬТРАЦИЯ И РАНЖИРОВАНИЕ (ЛЕЗГИНСКИЙ + РУССКИЙ ОДНОВРЕМЕННО)
+    // =========================================================================
+    function applyFilters(resetCount = true) {
+      if (resetCount) state.visibleCount = PAGE_SIZE;
+
+      const q = normalizeQuery(state.query);
+      const qYoFold = q.replace(/ё/g, "е");
+      const letter = state.letter;
+      const exOnly = state.examplesOnly;
+
+      const clearX = document.getElementById("btn-clear-x");
+      if (clearX) clearX.classList.toggle("hidden", state.query.length === 0);
+
+      let matches = [];
+      if (!q) {
+        for (let i = 0; i < state.entries.length; i++) {
+          const it = state.entries[i];
+          if (letter && it._first !== letter) continue;
+          if (exOnly && it.e.length === 0) continue;
+          matches.push(it);
+        }
+      } else {
+        const scored = [];
+        for (let i = 0; i < state.entries.length; i++) {
+          const it = state.entries[i];
+          if (letter && it._first !== letter) continue;
+          if (exOnly && it.e.length === 0) continue;
+
+          let score = 0;
+          if (it.w === q || it.l === q) {
+            score = 100; // Точное совпадение лезгинского слова (кириллица/латиница)
+          } else if (it.w.startsWith(q) || it.l.startsWith(q)) {
+            score = 80; // Начало лезгинского слова
+          } else if (it._defsLower.some(d => d === q || d === qYoFold)) {
+            score = 75; // Точное совпадение русского перевода
+          } else if (it._defsLower.some(d => d.startsWith(q) || d.startsWith(qYoFold))) {
+            score = 60; // Начало русского перевода
+          } else if (it.w.includes(q) || it.l.includes(q)) {
+            score = 45; // Подстрока в лезгинском слове
+          } else if (it._defsJoined.includes(q) || (qYoFold !== q && it._defsJoined.includes(qYoFold))) {
+            score = 30; // Подстрока в русском переводе
+          } else if (it._exJoined.includes(q) || (qYoFold !== q && it._exJoined.includes(qYoFold))) {
+            score = 15; // Совпадение в примерах употребления
+          }
+
+          if (score > 0) {
+            scored.push({ it, score, idx: i });
+          }
+        }
+
+        scored.sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+        matches = scored.map(x => x.it);
+      }
+
+      state.filtered = matches;
+      renderAlphabetBar();
+      renderResults();
+    }
+
+    // =========================================================================
+    // 4. РЕНДЕРИНГ АЛФАВИТА, КАРТОЧЕК И ПАГИНАЦИИ
+    // =========================================================================
+    function renderAlphabetBar() {
+      const t = I18N[state.uiLang];
+      const bar = document.getElementById("alphabet-bar");
+      if (!bar) return;
+
+      const btnClass = (active, disabled = false) => {
+        if (active) {
+          return "px-2.5 py-1 text-xs font-semibold rounded-lg bg-emerald-600 text-white shadow-sm transition-colors";
+        }
+        if (disabled) {
+          return "px-2 py-1 text-xs font-medium rounded-lg text-slate-300 dark:text-slate-700 cursor-not-allowed";
+        }
+        return "px-2 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 hover:text-emerald-700 dark:hover:text-emerald-300 text-slate-700 dark:text-slate-200 transition-colors";
+      };
+
+      let html = `<button type="button" onclick="selectLetter('')" class="${btnClass(state.letter === '')}">${escapeHtml(t.allLetters)}</button>`;
+      for (const ch of ALPHABET) {
+        const cnt = state.letterCounts[ch] || 0;
+        const active = state.letter === ch;
+        const disabled = cnt === 0;
+        html += `<button type="button" ${disabled ? "disabled" : `onclick="selectLetter('${ch}')"`} title="${ch} (${cnt})" class="${btnClass(active, disabled)}">${ch}</button>`;
+      }
+      bar.innerHTML = html;
+    }
+
+    function renderResults() {
+      const t = I18N[state.uiLang];
+      const totalEntries = state.entries.length;
+      const totalMatched = state.filtered.length;
+
+      document.getElementById("ui-total-badge").textContent = totalEntries.toLocaleString(state.uiLang === "ru" ? "ru-RU" : "en-US");
+      document.getElementById("ui-match-stats").textContent = t.showingStats(totalMatched, totalEntries);
+
+      const listEl = document.getElementById("results-list");
+      const emptyEl = document.getElementById("empty-state");
+      const loadMoreWrap = document.getElementById("load-more-wrap");
+      const loadMoreBtn = document.getElementById("btn-load-more");
+
+      if (totalMatched === 0) {
+        listEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        loadMoreWrap.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+
+      const slice = state.filtered.slice(0, state.visibleCount);
+      listEl.innerHTML = slice.map((item, idx) => renderCard(item, idx)).join("");
+
+      const remaining = totalMatched - slice.length;
+      if (remaining > 0) {
+        loadMoreBtn.textContent = t.loadMore(remaining);
+        loadMoreWrap.classList.remove("hidden");
+      } else {
+        loadMoreWrap.classList.add("hidden");
+      }
+    }
+
+    function loadMore() {
+      if (state.isLoadingMore || state.refStack.length > 0 || state.visibleCount >= state.filtered.length) return;
+      state.isLoadingMore = true;
+
+      requestAnimationFrame(() => {
+        const listEl = document.getElementById("results-list");
+        const prevCount = state.visibleCount;
+        state.visibleCount = Math.min(state.filtered.length, prevCount + PAGE_SIZE);
+        const nextSlice = state.filtered.slice(prevCount, state.visibleCount);
+
+        const tmp = document.createElement("div");
+        tmp.innerHTML = nextSlice.map((item, idx) => renderCard(item, prevCount + idx)).join("");
+        const frag = document.createDocumentFragment();
+        while (tmp.firstChild) frag.appendChild(tmp.firstChild);
+        listEl.appendChild(frag);
+
+        const t = I18N[state.uiLang];
+        const remaining = state.filtered.length - state.visibleCount;
+        const loadMoreWrap = document.getElementById("load-more-wrap");
+        const loadMoreBtn = document.getElementById("btn-load-more");
+        if (remaining > 0) {
+          loadMoreBtn.textContent = t.loadMore(remaining);
+          loadMoreWrap.classList.remove("hidden");
+        } else {
+          loadMoreWrap.classList.add("hidden");
+        }
+        state.isLoadingMore = false;
+      });
+    }
+
+    function renderCard(item, cardIndex) {
+      const t = I18N[state.uiLang];
+      const activeDefs = (state.uiLang === "en" && item.de.length > 0) ? item.de : item.d;
+
+      const grammarBadge = item.g
+        ? `<span class="px-2 py-0.5 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">${escapeHtml(item.g)}</span>`
+        : "";
+
+      const defsHtml = activeDefs.length === 1
+        ? `<p class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">${formatDefinition(activeDefs[0])}</p>`
+        : `<ol class="space-y-1 text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed list-decimal list-inside">
+            ${activeDefs.map(d => `<li>${formatDefinition(d)}</li>`).join("")}
+           </ol>`;
+
+      let examplesHtml = "";
+      if (item.e.length > 0) {
+        examplesHtml = `
+          <div class="pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              ${escapeHtml(t.examplesHeading)} (${item.e.length})
+            </div>
+            <div class="space-y-1.5">
+              ${item.e.map((pair) => {
+                const src = pair[0] || "";
+                const trl = state.uiLang === "en" ? (pair[2] || pair[1] || "") : (pair[1] || "");
+                return `
+                  <div class="pl-3 border-l-2 border-emerald-400/70 dark:border-emerald-600/70 text-xs sm:text-sm">
+                    <span class="font-medium text-slate-800 dark:text-slate-200">${escapeHtml(src)}</span>
+                    ${trl ? `<span class="text-slate-400 mx-1.5">—</span><span class="text-slate-600 dark:text-slate-400">${escapeHtml(trl)}</span>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="dict-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 hover:border-emerald-300 dark:hover:border-emerald-800 transition-colors">
+          <div class="flex flex-wrap items-baseline gap-2.5 mb-3">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">${escapeHtml(item.w)}</h2>
+            ${grammarBadge}
+          </div>
+
+          <!-- Транскрипция в квадратных скобках под словом -->
+          <div class="mb-2.5 ipa-text text-sm text-slate-500 dark:text-slate-400">${escapeHtml(item.n)}</div>
+
+          <div>${defsHtml}</div>
+          ${examplesHtml}
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 5. ДЕЙСТВИЯ ПОЛЬЗОВАТЕЛЯ И УТИЛИТЫ
+    // =========================================================================
+
+    function selectLetter(ch) {
+      state.letter = ch;
+      applyFilters(true);
+    }
+
+    function clearSearchInputOnly() {
+      const inp = document.getElementById("dict-search");
+      inp.value = "";
+      state.query = "";
+      applyFilters(true);
+      inp.focus();
+    }
+
+    function syncExamplesButton() {
+      const btn = document.getElementById("btn-examples-only");
+      const box = document.getElementById("examples-check-box");
+      const icon = document.getElementById("examples-check-icon");
+      if (!btn || !box || !icon) return;
+
+      const on = state.examplesOnly;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) {
+        btn.className = "group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/60 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 shadow-sm text-xs sm:text-sm font-medium transition-all";
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-emerald-600 bg-emerald-600 transition-colors";
+        icon.classList.remove("hidden");
+      } else {
+        btn.className = "group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all";
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors";
+        icon.classList.add("hidden");
+      }
+    }
+
+    function toggleExamplesOnly() {
+      state.examplesOnly = !state.examplesOnly;
+      syncExamplesButton();
+      applyFilters(true);
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById("dict-search");
+      inp.value = "";
+      state.query = "";
+      state.letter = "";
+      state.examplesOnly = false;
+      syncExamplesButton();
+      applyFilters(true);
+    }
+
+    function insertAtSearch(snippet) {
+      const inp = document.getElementById("dict-search");
+      const start = inp.selectionStart ?? inp.value.length;
+      const end = inp.selectionEnd ?? inp.value.length;
+      inp.value = inp.value.slice(0, start) + snippet + inp.value.slice(end);
+      inp.focus();
+      const pos = start + snippet.length;
+      inp.setSelectionRange(pos, pos);
+      state.query = inp.value;
+      applyFilters(true);
+    }
+
+    function setUiLang(lang, persist = true) {
+      state.uiLang = lang === "en" ? "en" : "ru";
+      if (persist) {
+        try { localStorage.setItem("lez_dict_lang", state.uiLang); } catch (e) {}
+      }
+
+      const activeCls = ["bg-white", "dark:bg-slate-700", "text-emerald-700", "dark:text-emerald-300", "shadow-sm"];
+      const idleCls = ["text-slate-600", "dark:text-slate-300"];
+      const btnRu = document.getElementById("lang-btn-ru");
+      const btnEn = document.getElementById("lang-btn-en");
+      if (state.uiLang === "ru") {
+        btnRu.classList.add(...activeCls); btnRu.classList.remove(...idleCls);
+        btnEn.classList.remove(...activeCls); btnEn.classList.add(...idleCls);
+      } else {
+        btnEn.classList.add(...activeCls); btnEn.classList.remove(...idleCls);
+        btnRu.classList.remove(...activeCls); btnRu.classList.add(...idleCls);
+      }
+
+      const t = I18N[state.uiLang];
+      document.documentElement.lang = state.uiLang;
+      document.title = t.pageTitle;
+      document.getElementById("ui-search-label").textContent = t.searchLabel;
+      document.getElementById("btn-clear-search").textContent = t.clearSearch;
+      document.getElementById("dict-search").placeholder = t.searchPlaceholder;
+      document.getElementById("ui-insert-label").textContent = t.insertLabel;
+      document.getElementById("ui-examples-only").textContent = t.examplesOnly;
+      document.getElementById("ui-alpha-label").textContent = t.alphaLabel;
+      document.getElementById("ui-empty-title").textContent = t.emptyTitle;
+      document.getElementById("ui-empty-desc").textContent = t.emptyDesc;
+      document.getElementById("ui-footer-left").textContent = t.footerLeft;
+      document.getElementById("ui-footer-right").textContent = t.footerRight;
+      document.getElementById("ui-ref-back").textContent = t.refBack;
+      document.getElementById("btn-ref-close").textContent = t.refClose;
+      document.getElementById("theme-btn-auto").textContent = t.themeAuto;
+      document.getElementById("theme-btn-light").title = t.themeLight;
+      document.getElementById("theme-btn-dark").title = t.themeDark;
+
+      renderAlphabetBar();
+      renderResults();
+      if (state.refStack.length > 0) renderReferenceView();
+    }
+
+    function applyThemeFromMode() {
+      const mqDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+      const shouldBeDark = state.themeMode === "dark" || (state.themeMode === "auto" && mqDark && mqDark.matches);
+      document.documentElement.classList.toggle("dark", !!shouldBeDark);
+
+      const activeCls = ["bg-white", "dark:bg-slate-700", "text-emerald-700", "dark:text-emerald-300", "shadow-sm"];
+      const idleCls = ["text-slate-600", "dark:text-slate-300"];
+      for (const m of ["auto", "light", "dark"]) {
+        const btn = document.getElementById(`theme-btn-${m}`);
+        if (!btn) continue;
+        if (m === state.themeMode) {
+          btn.classList.add(...activeCls);
+          btn.classList.remove(...idleCls);
+        } else {
+          btn.classList.remove(...activeCls);
+          btn.classList.add(...idleCls);
+        }
+      }
+    }
+
+    function setThemeMode(mode) {
+      state.themeMode = (mode === "light" || mode === "dark") ? mode : "auto";
+      try {
+        if (state.themeMode === "auto") {
+          localStorage.removeItem("lez_ipa_theme");
+        } else {
+          localStorage.setItem("lez_ipa_theme", state.themeMode);
+        }
+      } catch (e) {}
+      applyThemeFromMode();
+    }
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium shadow-lg border transition-all duration-200 ${
+        isError
+          ? "bg-rose-600 text-white border-rose-700"
+          : "bg-slate-900 dark:bg-emerald-700 text-white border-slate-800 dark:border-emerald-600"
+      }`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 200);
+      }, 2500);
+    }
+
+    function formatDefinition(text) {
+      return escapeHtml(text).replace(/\{([^}]+)\}/g, (_, refRaw) => {
+        const cleanLabel = refRaw.trim();
+        const targetWord = normalizeQuery(cleanLabel.replace(/\s+(I|II|III|IV|V)$/, ""));
+        if (state.wordMap.has(targetWord)) {
+          return `<button type="button" onclick="openReference(this.dataset.word)" data-word="${escapeHtml(targetWord)}" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 mx-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 border border-emerald-200/70 dark:border-emerald-800/70 font-medium text-xs sm:text-sm transition-colors">→ ${escapeHtml(cleanLabel)}</button>`;
+        }
+        return escapeHtml(cleanLabel);
+      });
+    }
+
+    function openReference(word, fromPopState = false) {
+      const entry = state.wordMap.get(word);
+      if (!entry) return;
+
+      if (state.refStack.length === 0) {
+        state.savedScrollY = window.scrollY || 0;
+      }
+      if (state.refStack[state.refStack.length - 1] !== word) {
+        state.refStack.push(word);
+      }
+      if (!fromPopState && window.history && typeof window.history.pushState === "function") {
+        try {
+          window.history.pushState({ refStack: [...state.refStack] }, "");
+        } catch (e) {}
+      }
+
+      renderReferenceView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderReferenceView() {
+      const refView = document.getElementById("ref-view");
+      const listView = document.getElementById("list-view");
+      const container = document.getElementById("ref-card-container");
+      const crumbsEl = document.getElementById("ref-breadcrumbs");
+      const closeBtn = document.getElementById("btn-ref-close");
+
+      if (state.refStack.length === 0) {
+        refView.classList.add("hidden");
+        listView.classList.remove("hidden");
+        window.scrollTo({ top: state.savedScrollY || 0, behavior: "instant" });
+        return;
+      }
+
+      const currentWord = state.refStack[state.refStack.length - 1];
+      const entry = state.wordMap.get(currentWord);
+      if (!entry) {
+        closeAllReferences();
+        return;
+      }
+
+      listView.classList.add("hidden");
+      refView.classList.remove("hidden");
+      closeBtn.classList.toggle("hidden", state.refStack.length <= 1);
+
+      crumbsEl.innerHTML = state.refStack.map((w, idx) => {
+        const isLast = idx === state.refStack.length - 1;
+        const sep = idx > 0 ? `<span class="text-slate-300 dark:text-slate-600">→</span>` : "";
+        if (isLast) {
+          return `${sep}<span class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(w)}</span>`;
+        }
+        return `${sep}<button type="button" onclick="jumpToStackIndex(${idx})" class="hover:text-emerald-600 dark:hover:text-emerald-400 underline-offset-2 hover:underline">${escapeHtml(w)}</button>`;
+      }).join("");
+
+      container.innerHTML = renderCard(entry, 0);
+    }
+
+    function jumpToStackIndex(idx) {
+      state.refStack = state.refStack.slice(0, idx + 1);
+      renderReferenceView();
+    }
+
+    function goBackReference() {
+      if (state.refStack.length === 0) return;
+      if (window.history && window.history.state && Array.isArray(window.history.state.refStack)) {
+        window.history.back();
+        return;
+      }
+      state.refStack.pop();
+      renderReferenceView();
+    }
+
+    function closeAllReferences() {
+      state.refStack = [];
+      renderReferenceView();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // =========================================================================
+    // 6. ИНИЦИАЛИЗАЦИЯ
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      // Автоматическая тема по устройству (если пользователь не задал вручную внизу)
+      try {
+        const savedTheme = localStorage.getItem("lez_ipa_theme");
+        state.themeMode = (savedTheme === "dark" || savedTheme === "light") ? savedTheme : "auto";
+        applyThemeFromMode();
+
+        const mqDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+        if (mqDark && typeof mqDark.addEventListener === "function") {
+          mqDark.addEventListener("change", () => {
+            if (state.themeMode === "auto") applyThemeFromMode();
+          });
+        }
+
+        // Автоматический язык по устройству (если пользователь не задал вручную внизу)
+        const savedLang = localStorage.getItem("lez_dict_lang");
+        if (savedLang === "en" || savedLang === "ru") {
+          state.uiLang = savedLang;
+        } else {
+          const devLang = (navigator.language || (navigator.languages && navigator.languages[0]) || "ru").toLowerCase();
+          state.uiLang = devLang.startsWith("ru") ? "ru" : "en";
+        }
+      } catch (e) {}
+
+      if (Array.isArray(window.LEZGIAN_DICTIONARY)) {
+        state.entries = prepareEntries(window.LEZGIAN_DICTIONARY);
+      } else {
+        showToast(I18N[state.uiLang].dataMissing, true);
+      }
+
+      const searchEl = document.getElementById("dict-search");
+      searchEl.addEventListener("input", () => {
+        state.query = searchEl.value;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => applyFilters(true), 120);
+      });
+
+      // Поддержка системной кнопки «Назад» (телефон / браузер) и клавиши Escape для отсылок
+      window.addEventListener("popstate", (e) => {
+        if (e.state && Array.isArray(e.state.refStack)) {
+          state.refStack = [...e.state.refStack];
+        } else {
+          state.refStack = [];
+        }
+        renderReferenceView();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && state.refStack.length > 0) {
+          goBackReference();
+        }
+      });
+
+      // Бесконечная прокрутка вниз
+      const sentinel = document.getElementById("scroll-sentinel");
+      if (sentinel && typeof IntersectionObserver === "function") {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            loadMore();
+          }
+        }, { rootMargin: "300px" });
+        observer.observe(sentinel);
+      }
+
+      syncExamplesButton();
+      setUiLang(state.uiLang, false);
+      applyFilters(true);
+    });
+  </script>
+</body>
+</html>
