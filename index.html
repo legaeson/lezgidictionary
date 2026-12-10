@@ -101,10 +101,6 @@
             <label for="dict-search" id="ui-search-label" class="text-sm font-semibold text-slate-800 dark:text-slate-100">
               Поиск по словарю (лезгинский / русский)
             </label>
-            <button id="btn-clear-search" type="button" onclick="clearSearch()"
-              class="text-xs text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors">
-              Сбросить поиск
-            </button>
           </div>
 
           <!-- Поле поиска -->
@@ -274,7 +270,6 @@
         title: "Словарь",
         themeTooltip: "Переключить тему",
         searchLabel: "Поиск по словарю (лезгинский / русский)",
-        clearSearch: "Сбросить поиск",
         searchPlaceholder: "Введите слово на лезгинском (салам, кӀвал, salam) или русском (привет, дом)...",
         insertLabel: "Вставить:",
         examplesOnly: "Только с примерами",
@@ -303,7 +298,6 @@
         title: "Dictionary",
         themeTooltip: "Toggle theme",
         searchLabel: "Multilingual search (Lezgian / Russian / English)",
-        clearSearch: "Reset search",
         searchPlaceholder: "Type in Lezgian (салам, кӀвал, salam), Russian or English (hello, house)...",
         insertLabel: "Insert:",
         examplesOnly: "With examples only",
@@ -714,16 +708,7 @@
       state.examplesOnly = !state.examplesOnly;
       syncExamplesButton();
       applyFilters(true);
-    }
-
-    function clearSearch() {
-      const inp = document.getElementById("dict-search");
-      inp.value = "";
-      state.query = "";
-      state.letter = "";
-      state.examplesOnly = false;
-      syncExamplesButton();
-      applyFilters(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function insertAtSearch(snippet) {
@@ -760,7 +745,6 @@
       document.documentElement.lang = state.uiLang;
       document.title = t.pageTitle;
       document.getElementById("ui-search-label").textContent = t.searchLabel;
-      document.getElementById("btn-clear-search").textContent = t.clearSearch;
       document.getElementById("dict-search").placeholder = t.searchPlaceholder;
       document.getElementById("ui-insert-label").textContent = t.insertLabel;
       document.getElementById("ui-examples-only").textContent = t.examplesOnly;
