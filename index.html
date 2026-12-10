@@ -161,7 +161,7 @@
               </button>
 
               <button id="btn-maza-only" type="button" onclick="toggleMazaOnly()" aria-pressed="false"
-                class="group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all">
+                class="hidden group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all">
                 <span id="maza-check-box" class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors">
                   <svg id="maza-check-icon" class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
@@ -287,6 +287,20 @@
           <span id="ui-kb-state">Показана</span>
         </button>
       </div>
+
+      <!-- Мазинский говор -->
+      <div class="flex items-center justify-between gap-3">
+        <span id="ui-settings-maza" class="text-sm font-medium text-slate-700 dark:text-slate-200">Мазинский говор</span>
+        <button id="btn-toggle-maza-feature" type="button" onclick="toggleMazaFeature()" aria-pressed="false"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all">
+          <span id="maza-feat-box" class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors">
+            <svg id="maza-feat-icon" class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+            </svg>
+          </span>
+          <span id="ui-maza-feat-state">Выключен</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -327,6 +341,9 @@
         settingsKeyboard: "Клавиатура",
         kbShown: "Показана",
         kbHidden: "Скрыта",
+        settingsMaza: "Мазинский говор",
+        mazaEnabledLabel: "Включён",
+        mazaDisabledLabel: "Выключен",
         installApp: "Установить",
         iosInstallHint: "Нажмите «Поделиться» → «На экран «Домой»»",
         offlineReady: "Словарь сохранён для работы офлайн",
@@ -362,6 +379,9 @@
         settingsKeyboard: "Keyboard",
         kbShown: "Shown",
         kbHidden: "Hidden",
+        settingsMaza: "Maza dialect",
+        mazaEnabledLabel: "Enabled",
+        mazaDisabledLabel: "Disabled",
         installApp: "Install",
         iosInstallHint: "Tap Share → Add to Home Screen",
         offlineReady: "Dictionary cached for offline use",
@@ -383,6 +403,7 @@
       letter: "",      // '' = all, or 'А'..'Я'
       query: "",
       examplesOnly: false,
+      mazaEnabled: false,
       mazaOnly: false,
       showKeyboard: true,
       visibleCount: PAGE_SIZE,
@@ -507,13 +528,13 @@
     function scoreEntryForQuery(it, q, qYoFold) {
       const qNoDeg = q.replace(/˚/g, "");
       if (it.w === q || it.l === q) return 100;
-      if (it.m.length > 0 && (it.m.includes(q) || it._mazaNorm.includes(qNoDeg))) return 95;
+      if (state.mazaEnabled && it.m.length > 0 && (it.m.includes(q) || it._mazaNorm.includes(qNoDeg))) return 95;
       if (it.w.startsWith(q) || it.l.startsWith(q)) return 80;
-      if (it.m.length > 0 && (it.m.some(m => m.startsWith(q)) || it._mazaNorm.some(m => m.startsWith(qNoDeg)))) return 78;
+      if (state.mazaEnabled && it.m.length > 0 && (it.m.some(m => m.startsWith(q)) || it._mazaNorm.some(m => m.startsWith(qNoDeg)))) return 78;
       if (it._defsLower.some(d => d === q || d === qYoFold)) return 75;
       if (it._defsLower.some(d => d.startsWith(q) || d.startsWith(qYoFold))) return 60;
       if (it.w.includes(q) || it.l.includes(q)) return 45;
-      if (it.m.length > 0 && (it._mazaJoined.includes(q) || it._mazaJoined.includes(qNoDeg))) return 42;
+      if (state.mazaEnabled && it.m.length > 0 && (it._mazaJoined.includes(q) || it._mazaJoined.includes(qNoDeg))) return 42;
       if (it._defsJoined.includes(q) || (qYoFold !== q && it._defsJoined.includes(qYoFold))) return 30;
       if (it._exJoined.includes(q) || (qYoFold !== q && it._exJoined.includes(qYoFold))) return 15;
       return 0;
@@ -531,7 +552,7 @@
 
       const letter = state.letter;
       const exOnly = state.examplesOnly;
-      const mazaOnly = state.mazaOnly;
+      const mazaOnly = state.mazaEnabled && state.mazaOnly;
 
       const clearX = document.getElementById("btn-clear-x");
       if (clearX) clearX.classList.toggle("hidden", state.query.length === 0);
@@ -715,7 +736,8 @@
         ? `<div class="mb-2.5 ipa-text text-sm text-slate-500 dark:text-slate-400">${escapeHtml(item.n)}</div>`
         : "";
 
-      const mazaBlock = item.m.length > 0
+      const showMazaBadge = state.mazaEnabled && item.m.length > 0;
+      const mazaBlock = showMazaBadge
         ? `<div class="mb-2.5 flex flex-wrap items-center gap-1.5">
              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 text-xs font-medium">
                <span class="opacity-75">${escapeHtml(t.mazaPrefix)}</span>
@@ -726,7 +748,7 @@
 
       return `
         <article class="dict-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 hover:border-emerald-300 dark:hover:border-emerald-800 transition-colors">
-          <div class="flex flex-wrap items-baseline gap-2.5 ${(item.n || item.m.length > 0) ? "mb-1.5" : "mb-2.5"}">
+          <div class="flex flex-wrap items-baseline gap-2.5 ${(item.n || showMazaBadge) ? "mb-1.5" : "mb-2.5"}">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">${escapeHtml(item.w)}</h2>
             ${grammarBadge}
           </div>
@@ -789,20 +811,57 @@
       const icon = document.getElementById("maza-check-icon");
       if (!btn || !box || !icon) return;
 
-      const on = state.mazaOnly;
+      const enabled = state.mazaEnabled;
+      const on = enabled && state.mazaOnly;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       if (on) {
-        btn.className = "group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-500/60 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 shadow-sm text-xs sm:text-sm font-medium transition-all";
+        btn.className = `${enabled ? "" : "hidden "}group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-500/60 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 shadow-sm text-xs sm:text-sm font-medium transition-all`;
         box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-amber-600 bg-amber-600 transition-colors";
         icon.classList.remove("hidden");
       } else {
-        btn.className = "group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all";
+        btn.className = `${enabled ? "" : "hidden "}group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all`;
         box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors";
         icon.classList.add("hidden");
       }
     }
 
+    function syncMazaFeatureUI() {
+      const btn = document.getElementById("btn-toggle-maza-feature");
+      const box = document.getElementById("maza-feat-box");
+      const icon = document.getElementById("maza-feat-icon");
+      const label = document.getElementById("ui-maza-feat-state");
+      const t = I18N[state.uiLang];
+
+      syncMazaButton();
+      if (!btn || !box || !icon || !label) return;
+
+      const on = state.mazaEnabled;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      label.textContent = on ? t.mazaEnabledLabel : t.mazaDisabledLabel;
+      if (on) {
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-500/60 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 shadow-sm text-xs font-medium transition-all";
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-amber-600 bg-amber-600 transition-colors";
+        icon.classList.remove("hidden");
+      } else {
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all";
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors";
+        icon.classList.add("hidden");
+      }
+    }
+
+    function toggleMazaFeature() {
+      state.mazaEnabled = !state.mazaEnabled;
+      if (!state.mazaEnabled) {
+        state.mazaOnly = false;
+      }
+      try { localStorage.setItem("lez_dict_maza_enabled", state.mazaEnabled ? "1" : "0"); } catch (e) {}
+      syncMazaFeatureUI();
+      applyFilters(true);
+      if (state.refStack.length > 0) renderReferenceView();
+    }
+
     function toggleMazaOnly() {
+      if (!state.mazaEnabled) return;
       state.mazaOnly = !state.mazaOnly;
       syncMazaButton();
       applyFilters(true);
@@ -860,7 +919,9 @@
       document.getElementById("ui-settings-lang").textContent = t.settingsLang;
       document.getElementById("ui-settings-theme").textContent = t.settingsTheme;
       document.getElementById("ui-settings-keyboard").textContent = t.settingsKeyboard;
+      document.getElementById("ui-settings-maza").textContent = t.settingsMaza;
       syncKeyboardUI();
+      syncMazaFeatureUI();
       const installSpan = document.getElementById("ui-install-app");
       if (installSpan) installSpan.textContent = t.installApp;
 
@@ -1136,6 +1197,9 @@
 
         const savedKb = localStorage.getItem("lez_dict_keyboard");
         if (savedKb === "0") state.showKeyboard = false;
+
+        const savedMaza = localStorage.getItem("lez_dict_maza_enabled");
+        if (savedMaza === "1") state.mazaEnabled = true;
       } catch (e) {}
 
       if (Array.isArray(window.LEZGIAN_DICTIONARY)) {
@@ -1186,7 +1250,7 @@
       }
 
       syncExamplesButton();
-      syncMazaButton();
+      syncMazaFeatureUI();
       setUiLang(state.uiLang, false);
       applyFilters(true);
     });
