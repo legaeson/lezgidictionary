@@ -101,6 +101,14 @@
             <label for="dict-search" id="ui-search-label" class="text-sm font-semibold text-slate-800 dark:text-slate-100">
               Поиск по словарю (лезгинский / русский)
             </label>
+            <button id="btn-settings" type="button" onclick="openSettings()"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 text-slate-600 dark:text-slate-300 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span id="ui-settings-btn">Настройки</span>
+            </button>
           </div>
 
           <!-- Поле поиска -->
@@ -122,7 +130,7 @@
           </div>
 
           <!-- Панель быстрого ввода лезгинских букв и диграфов -->
-          <div class="flex flex-wrap items-center gap-1.5">
+          <div id="keyboard-bar" class="flex flex-wrap items-center gap-1.5">
             <span id="ui-insert-label" class="text-xs text-slate-400 dark:text-slate-500 mr-1">Вставить:</span>
             <button type="button" onclick="insertAtSearch('Ӏ')" title="Палочка (Ӏ)" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition-colors">Ӏ</button>
             <button type="button" onclick="insertAtSearch('уь')" class="px-2 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">уь</button>
@@ -221,41 +229,76 @@
           </svg>
           <span id="ui-install-app">Установить</span>
         </button>
+      </div>
+    </div>
+  </footer>
 
-        <!-- Переключатель языка (по умолчанию по устройству) -->
-        <div class="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200/80 dark:border-slate-700/80" role="group" aria-label="Interface language">
+  <!-- Модальное окно настроек -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur" onclick="if (event.target === this) closeSettings()">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg p-5 space-y-5" role="dialog" aria-modal="true" aria-labelledby="ui-settings-title">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h2 id="ui-settings-title" class="text-base font-bold text-slate-900 dark:text-white">Настройки</h2>
+        <button type="button" onclick="closeSettings()" title="Закрыть"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Язык интерфейса -->
+      <div class="flex items-center justify-between gap-3">
+        <span id="ui-settings-lang" class="text-sm font-medium text-slate-700 dark:text-slate-200">Язык</span>
+        <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80" role="group" aria-label="Interface language">
           <button id="lang-btn-ru" type="button" onclick="setUiLang('ru', true)"
-            class="px-2 py-0.5 text-[11px] font-semibold rounded-md transition-all bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
+            class="px-3 py-1 text-xs font-semibold rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
             RU
           </button>
           <button id="lang-btn-en" type="button" onclick="setUiLang('en', true)"
-            class="px-2 py-0.5 text-[11px] font-semibold rounded-md transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            class="px-3 py-1 text-xs font-semibold rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
             EN
           </button>
         </div>
+      </div>
 
-        <!-- Переключатель темы (Авто / Светлая / Тёмная) -->
-        <div class="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200/80 dark:border-slate-700/80" role="group" aria-label="Theme">
+      <!-- Тема оформления -->
+      <div class="flex items-center justify-between gap-3">
+        <span id="ui-settings-theme" class="text-sm font-medium text-slate-700 dark:text-slate-200">Тема</span>
+        <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80" role="group" aria-label="Theme">
           <button id="theme-btn-auto" type="button" onclick="setThemeMode('auto')"
-            class="px-2 py-0.5 text-[11px] font-medium rounded-md transition-all bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
+            class="px-2.5 py-1 text-xs font-medium rounded-lg transition-all bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 shadow-sm">
             Авто
           </button>
           <button id="theme-btn-light" type="button" onclick="setThemeMode('light')" title="Светлая"
-            class="p-1 rounded-md transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            class="px-2.5 py-1 text-xs font-medium rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
             </svg>
           </button>
           <button id="theme-btn-dark" type="button" onclick="setThemeMode('dark')" title="Тёмная"
-            class="p-1 rounded-md transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            class="px-2.5 py-1 text-xs font-medium rounded-lg transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
             </svg>
           </button>
         </div>
       </div>
+
+      <!-- Лезгинская клавиатура -->
+      <div class="flex items-center justify-between gap-3">
+        <span id="ui-settings-keyboard" class="text-sm font-medium text-slate-700 dark:text-slate-200">Клавиатура</span>
+        <button id="btn-toggle-keyboard" type="button" onclick="toggleKeyboard()" aria-pressed="true"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/60 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 shadow-sm text-xs font-medium transition-all">
+          <span id="kb-check-box" class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-emerald-600 bg-emerald-600 transition-colors">
+            <svg id="kb-check-icon" class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+            </svg>
+          </span>
+          <span id="ui-kb-state">Показана</span>
+        </button>
+      </div>
     </div>
-  </footer>
+  </div>
 
   <!-- Данные словаря (генерируется build_dictionary.py) -->
   <script src="dictionary_data.js"></script>
@@ -285,6 +328,13 @@
         themeAuto: "Авто",
         themeLight: "Светлая тема",
         themeDark: "Тёмная тема",
+        settingsBtn: "Настройки",
+        settingsTitle: "Настройки",
+        settingsLang: "Язык",
+        settingsTheme: "Тема",
+        settingsKeyboard: "Клавиатура",
+        kbShown: "Показана",
+        kbHidden: "Скрыта",
         installApp: "Установить",
         iosInstallHint: "Нажмите «Поделиться» → «На экран «Домой»»",
         offlineReady: "Словарь сохранён для работы офлайн",
@@ -313,6 +363,13 @@
         themeAuto: "Auto",
         themeLight: "Light theme",
         themeDark: "Dark theme",
+        settingsBtn: "Settings",
+        settingsTitle: "Settings",
+        settingsLang: "Language",
+        settingsTheme: "Theme",
+        settingsKeyboard: "Keyboard",
+        kbShown: "Shown",
+        kbHidden: "Hidden",
         installApp: "Install",
         iosInstallHint: "Tap Share → Add to Home Screen",
         offlineReady: "Dictionary cached for offline use",
@@ -336,6 +393,7 @@
       letter: "",      // '' = all, or 'А'..'Я'
       query: "",
       examplesOnly: false,
+      showKeyboard: true,
       visibleCount: PAGE_SIZE,
       entries: [],
       wordMap: new Map(),
@@ -758,12 +816,57 @@
       document.getElementById("theme-btn-auto").textContent = t.themeAuto;
       document.getElementById("theme-btn-light").title = t.themeLight;
       document.getElementById("theme-btn-dark").title = t.themeDark;
+      document.getElementById("ui-settings-btn").textContent = t.settingsBtn;
+      document.getElementById("ui-settings-title").textContent = t.settingsTitle;
+      document.getElementById("ui-settings-lang").textContent = t.settingsLang;
+      document.getElementById("ui-settings-theme").textContent = t.settingsTheme;
+      document.getElementById("ui-settings-keyboard").textContent = t.settingsKeyboard;
+      syncKeyboardUI();
       const installSpan = document.getElementById("ui-install-app");
       if (installSpan) installSpan.textContent = t.installApp;
 
       renderAlphabetBar();
       renderResults();
       if (state.refStack.length > 0) renderReferenceView();
+    }
+
+    function openSettings() {
+      document.getElementById("settings-modal")?.classList.remove("hidden");
+    }
+
+    function closeSettings() {
+      document.getElementById("settings-modal")?.classList.add("hidden");
+    }
+
+    function syncKeyboardUI() {
+      const kbBar = document.getElementById("keyboard-bar");
+      const btn = document.getElementById("btn-toggle-keyboard");
+      const box = document.getElementById("kb-check-box");
+      const icon = document.getElementById("kb-check-icon");
+      const label = document.getElementById("ui-kb-state");
+      const t = I18N[state.uiLang];
+
+      const on = state.showKeyboard;
+      if (kbBar) kbBar.classList.toggle("hidden", !on);
+      if (!btn || !box || !icon || !label) return;
+
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      label.textContent = on ? t.kbShown : t.kbHidden;
+      if (on) {
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/60 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 shadow-sm text-xs font-medium transition-all";
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-emerald-600 bg-emerald-600 transition-colors";
+        icon.classList.remove("hidden");
+      } else {
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all";
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors";
+        icon.classList.add("hidden");
+      }
+    }
+
+    function toggleKeyboard() {
+      state.showKeyboard = !state.showKeyboard;
+      try { localStorage.setItem("lez_dict_keyboard", state.showKeyboard ? "1" : "0"); } catch (e) {}
+      syncKeyboardUI();
     }
 
     function applyThemeFromMode() {
@@ -991,6 +1094,9 @@
           const devLang = (navigator.language || (navigator.languages && navigator.languages[0]) || "ru").toLowerCase();
           state.uiLang = devLang.startsWith("ru") ? "ru" : "en";
         }
+
+        const savedKb = localStorage.getItem("lez_dict_keyboard");
+        if (savedKb === "0") state.showKeyboard = false;
       } catch (e) {}
 
       if (Array.isArray(window.LEZGIAN_DICTIONARY)) {
@@ -1017,8 +1123,15 @@
       });
 
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && state.refStack.length > 0) {
-          goBackReference();
+        if (e.key === "Escape") {
+          const modal = document.getElementById("settings-modal");
+          if (modal && !modal.classList.contains("hidden")) {
+            closeSettings();
+            return;
+          }
+          if (state.refStack.length > 0) {
+            goBackReference();
+          }
         }
       });
 

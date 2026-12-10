@@ -19,6 +19,7 @@ svg { display: block; vertical-align: middle; }
 .bg-slate-50 { background-color: rgb(248 250 252); }
 .bg-slate-50\/70 { background-color: rgb(248 250 252 / 0.7); }
 .bg-slate-900 { background-color: rgb(15 23 42); }
+.bg-slate-950\/50 { background-color: rgb(2 6 23 / 0.5); }
 .bg-white { background-color: rgb(255 255 255); }
 .bg-white\/60 { background-color: rgb(255 255 255 / 0.6); }
 .bg-white\/95 { background-color: rgb(255 255 255 / 0.95); }
@@ -63,6 +64,7 @@ svg { display: block; vertical-align: middle; }
 .h-5 { height: 1.25rem; }
 
 .inline-flex { display: inline-flex; }
+.inset-0 { inset: 0px; }
 .inset-y-0 { top: 0px; bottom: 0px; }
 .items-baseline { align-items: baseline; }
 .items-center { align-items: center; }
@@ -73,6 +75,7 @@ svg { display: block; vertical-align: middle; }
 .list-decimal { list-style-type: decimal; }
 .list-inside { list-style-position: inside; }
 .max-w-7xl { max-width: 80rem; }
+.max-w-md { max-width: 28rem; }
 .mb-1\.5 { margin-bottom: 0.375rem; }
 .mb-2 { margin-bottom: 0.5rem; }
 .mb-2\.5 { margin-bottom: 0.625rem; }
@@ -84,11 +87,13 @@ svg { display: block; vertical-align: middle; }
 .mx-0\.5 { margin-left: 0.125rem; margin-right: 0.125rem; }
 .mx-1\.5 { margin-left: 0.375rem; margin-right: 0.375rem; }
 .mx-auto { margin-left: auto; margin-right: auto; }
-.p-0\.5 { padding: 0.125rem; }
 .p-1 { padding: 0.25rem; }
+.p-1\.5 { padding: 0.375rem; }
 .p-10 { padding: 2.5rem; }
 .p-3\.5 { padding: 0.875rem; }
 .p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.pb-3 { padding-bottom: 0.75rem; }
 .pl-10 { padding-left: 2.5rem; }
 .pl-3 { padding-left: 0.75rem; }
 .pl-3\.5 { padding-left: 0.875rem; }
@@ -129,6 +134,7 @@ svg { display: block; vertical-align: middle; }
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
 .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
 .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
 .sticky { position: sticky; }
 .text-\[11px\] { font-size: 11px; line-height: 1rem; }
 .text-base { font-size: 1rem; line-height: 1.5rem; }
@@ -160,16 +166,17 @@ svg { display: block; vertical-align: middle; }
 .w-5 { width: 1.25rem; }
 .w-full { width: 100%; }
 .z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
 .z-50 { z-index: 50; }
 
 /* Hover utilities */
 .hover\:bg-emerald-100:hover { background-color: rgb(209 250 229); }
 .hover\:bg-emerald-50:hover { background-color: rgb(236 253 245); }
+.hover\:bg-slate-100:hover { background-color: rgb(241 245 249); }
 .hover\:bg-slate-200:hover { background-color: rgb(226 232 240); }
 .hover\:border-emerald-300:hover { border-color: rgb(110 231 183); }
 .hover\:border-emerald-400:hover { border-color: rgb(52 211 153); }
 .hover\:text-emerald-600:hover { color: rgb(5 150 105); }
-.hover\:text-rose-600:hover { color: rgb(225 29 72); }
 .hover\:text-slate-600:hover { color: rgb(71 85 105); }
 .hover\:text-slate-800:hover { color: rgb(30 41 59); }
 .hover\:text-slate-900:hover { color: rgb(15 23 42); }
@@ -215,11 +222,11 @@ svg { display: block; vertical-align: middle; }
 .dark .dark\:hover\:bg-emerald-900:hover { background-color: rgb(6 78 59); }
 .dark .dark\:hover\:bg-emerald-950\/60:hover { background-color: rgb(2 44 34 / 0.6); }
 .dark .dark\:hover\:bg-slate-700:hover { background-color: rgb(51 65 85); }
+.dark .dark\:hover\:bg-slate-800:hover { background-color: rgb(30 41 59); }
 .dark .dark\:hover\:border-emerald-700:hover { border-color: rgb(4 120 87); }
 .dark .dark\:hover\:border-emerald-800:hover { border-color: rgb(6 95 70); }
 .dark .dark\:hover\:text-emerald-300:hover { color: rgb(110 231 183); }
 .dark .dark\:hover\:text-emerald-400:hover { color: rgb(52 211 153); }
-.dark .dark\:hover\:text-rose-400:hover { color: rgb(251 113 133); }
 .dark .dark\:hover\:text-slate-200:hover { color: rgb(226 232 240); }
 .dark .dark\:hover\:text-white:hover { color: rgb(255 255 255); }
 
@@ -237,5 +244,4 @@ svg { display: block; vertical-align: middle; }
   .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
 }
 
-/* Utility override: hidden always wins */
 .hidden { display: none !important; }
