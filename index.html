@@ -211,28 +211,6 @@
 
   </main>
 
-  <!-- Подвал с настройками языка и темы -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 py-4 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex flex-wrap items-center gap-2">
-        <span id="ui-footer-left">Лезгинско-русский словарь</span>
-        <span class="text-slate-300 dark:text-slate-700">·</span>
-        <span id="ui-footer-right" class="font-mono">lez → rus · [...]</span>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Кнопка установки как Web App (PWA) -->
-        <button id="btn-install-app" type="button" onclick="installWebApp()"
-          class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition-colors">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
-          <span id="ui-install-app">Установить</span>
-        </button>
-      </div>
-    </div>
-  </footer>
-
   <!-- Модальное окно настроек -->
   <div id="settings-modal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur" onclick="if (event.target === this) closeSettings()">
     <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg p-5 space-y-5" role="dialog" aria-modal="true" aria-labelledby="ui-settings-title">
@@ -339,9 +317,7 @@
         iosInstallHint: "Нажмите «Поделиться» → «На экран «Домой»»",
         offlineReady: "Словарь сохранён для работы офлайн",
         loading: "Загрузка словаря...",
-        dataMissing: "Файл dictionary_data.js не найден. Запустите build_dictionary.py.",
-        footerLeft: "Лезгинско-русский словарь",
-        footerRight: "lez → rus · [...]"
+        dataMissing: "Файл dictionary_data.js не найден. Запустите build_dictionary.py."
       },
       en: {
         pageTitle: "Dictionary",
@@ -374,9 +350,7 @@
         iosInstallHint: "Tap Share → Add to Home Screen",
         offlineReady: "Dictionary cached for offline use",
         loading: "Loading dictionary...",
-        dataMissing: "dictionary_data.js not found. Please run build_dictionary.py.",
-        footerLeft: "Lezgian-English dictionary",
-        footerRight: "lez → eng · [...]"
+        dataMissing: "dictionary_data.js not found. Please run build_dictionary.py."
       }
     };
 
@@ -809,8 +783,6 @@
       document.getElementById("ui-alpha-label").textContent = t.alphaLabel;
       document.getElementById("ui-empty-title").textContent = t.emptyTitle;
       document.getElementById("ui-empty-desc").textContent = t.emptyDesc;
-      document.getElementById("ui-footer-left").textContent = t.footerLeft;
-      document.getElementById("ui-footer-right").textContent = t.footerRight;
       document.getElementById("ui-ref-back").textContent = t.refBack;
       document.getElementById("btn-ref-close").textContent = t.refClose;
       document.getElementById("theme-btn-auto").textContent = t.themeAuto;
