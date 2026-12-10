@@ -620,15 +620,18 @@
         `;
       }
 
+      const ipaBlock = item.n
+        ? `<div class="mb-2.5 ipa-text text-sm text-slate-500 dark:text-slate-400">${escapeHtml(item.n)}</div>`
+        : "";
+
       return `
         <article class="dict-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 hover:border-emerald-300 dark:hover:border-emerald-800 transition-colors">
-          <div class="flex flex-wrap items-baseline gap-2.5 mb-3">
+          <div class="flex flex-wrap items-baseline gap-2.5 ${item.n ? "mb-1.5" : "mb-2.5"}">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">${escapeHtml(item.w)}</h2>
             ${grammarBadge}
           </div>
 
-          <!-- Транскрипция в квадратных скобках под словом -->
-          <div class="mb-2.5 ipa-text text-sm text-slate-500 dark:text-slate-400">${escapeHtml(item.n)}</div>
+          ${ipaBlock}
 
           <div>${defsHtml}</div>
           ${examplesHtml}
