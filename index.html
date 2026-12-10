@@ -161,7 +161,7 @@
               </button>
 
               <button id="btn-maza-only" type="button" onclick="toggleMazaOnly()" aria-pressed="false"
-                class="hidden group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all">
+                class="hidden group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all">
                 <span id="maza-check-box" class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors">
                   <svg id="maza-check-icon" class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
@@ -292,7 +292,7 @@
       <div class="flex items-center justify-between gap-3">
         <span id="ui-settings-maza" class="text-sm font-medium text-slate-700 dark:text-slate-200">Мазинский говор</span>
         <button id="btn-toggle-maza-feature" type="button" onclick="toggleMazaFeature()" aria-pressed="false"
-          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all">
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all">
           <span id="maza-feat-box" class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors">
             <svg id="maza-feat-icon" class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
@@ -738,11 +738,9 @@
 
       const showMazaBadge = state.mazaEnabled && item.m.length > 0;
       const mazaBlock = showMazaBadge
-        ? `<div class="mb-2.5 flex flex-wrap items-center gap-1.5">
-             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 text-xs font-medium">
-               <span class="opacity-75">${escapeHtml(t.mazaPrefix)}</span>
-               <span>${escapeHtml(item.m.join(", "))}</span>
-             </span>
+        ? `<div class="mb-2.5 flex flex-wrap items-baseline gap-1.5 text-xs sm:text-sm">
+             <span class="text-slate-400 dark:text-slate-500">${escapeHtml(t.mazaPrefix)}</span>
+             <span class="font-medium text-emerald-700 dark:text-emerald-300">${escapeHtml(item.m.join(", "))}</span>
            </div>`
         : "";
 
@@ -815,11 +813,11 @@
       const on = enabled && state.mazaOnly;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       if (on) {
-        btn.className = `${enabled ? "" : "hidden "}group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-500/60 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 shadow-sm text-xs sm:text-sm font-medium transition-all`;
-        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-amber-600 bg-amber-600 transition-colors";
+        btn.className = `${enabled ? "" : "hidden "}group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/60 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 shadow-sm text-xs sm:text-sm font-medium transition-all`;
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-emerald-600 bg-emerald-600 transition-colors";
         icon.classList.remove("hidden");
       } else {
-        btn.className = `${enabled ? "" : "hidden "}group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all`;
+        btn.className = `${enabled ? "" : "hidden "}group inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 transition-all`;
         box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors";
         icon.classList.add("hidden");
       }
@@ -839,11 +837,11 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       label.textContent = on ? t.mazaEnabledLabel : t.mazaDisabledLabel;
       if (on) {
-        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-amber-500/60 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200 shadow-sm text-xs font-medium transition-all";
-        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-amber-600 bg-amber-600 transition-colors";
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/60 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 shadow-sm text-xs font-medium transition-all";
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-emerald-600 bg-emerald-600 transition-colors";
         icon.classList.remove("hidden");
       } else {
-        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-amber-300 dark:hover:border-amber-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all";
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all";
         box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors";
         icon.classList.add("hidden");
       }
