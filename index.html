@@ -301,6 +301,20 @@
           <span id="ui-maza-feat-state">Выключен</span>
         </button>
       </div>
+
+      <!-- Перевод на английский -->
+      <div class="flex items-center justify-between gap-3">
+        <span id="ui-settings-en" class="text-sm font-medium text-slate-700 dark:text-slate-200">Английский перевод</span>
+        <button id="btn-toggle-en-feature" type="button" onclick="toggleEnFeature()" aria-pressed="false"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all">
+          <span id="en-feat-box" class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors">
+            <svg id="en-feat-icon" class="hidden w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+            </svg>
+          </span>
+          <span id="ui-en-feat-state">Выключен</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -344,6 +358,9 @@
         settingsMaza: "Мазинский говор",
         mazaEnabledLabel: "Включён",
         mazaDisabledLabel: "Выключен",
+        settingsEn: "Английский перевод",
+        enEnabledLabel: "Включён",
+        enDisabledLabel: "Выключен",
         installApp: "Установить",
         iosInstallHint: "Нажмите «Поделиться» → «На экран «Домой»»",
         offlineReady: "Словарь сохранён для работы офлайн",
@@ -382,6 +399,9 @@
         settingsMaza: "Maza dialect",
         mazaEnabledLabel: "Enabled",
         mazaDisabledLabel: "Disabled",
+        settingsEn: "English translation",
+        enEnabledLabel: "Enabled",
+        enDisabledLabel: "Disabled",
         installApp: "Install",
         iosInstallHint: "Tap Share → Add to Home Screen",
         offlineReady: "Dictionary cached for offline use",
@@ -405,6 +425,7 @@
       examplesOnly: false,
       mazaEnabled: false,
       mazaOnly: false,
+      showEnglish: false,
       showKeyboard: true,
       visibleCount: PAGE_SIZE,
       entries: [],
@@ -697,17 +718,31 @@
 
     function renderCard(item, cardIndex) {
       const t = I18N[state.uiLang];
-      const activeDefs = (state.uiLang === "en" && item.de.length > 0) ? item.de : item.d;
 
       const grammarBadge = item.g
         ? `<span class="px-2 py-0.5 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">${escapeHtml(item.g)}</span>`
         : "";
 
-      const defsHtml = activeDefs.length === 1
-        ? `<p class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">${formatDefinition(activeDefs[0])}</p>`
+      const defsHtml = item.d.length === 1
+        ? `<p class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">${formatDefinition(item.d[0])}</p>`
         : `<ol class="space-y-1 text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed list-decimal list-inside">
-            ${activeDefs.map(d => `<li>${formatDefinition(d)}</li>`).join("")}
+            ${item.d.map(d => `<li>${formatDefinition(d)}</li>`).join("")}
            </ol>`;
+
+      let enDefsHtml = "";
+      if ((state.showEnglish || state.uiLang === "en") && item.de.length > 0) {
+        const enList = item.de.length === 1
+          ? `<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${formatDefinition(item.de[0])}</p>`
+          : `<ol class="space-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-decimal list-inside">
+              ${item.de.map(d => `<li>${formatDefinition(d)}</li>`).join("")}
+             </ol>`;
+        enDefsHtml = `
+          <div class="pt-2.5 mt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">EN</div>
+            ${enList}
+          </div>
+        `;
+      }
 
       let examplesHtml = "";
       if (item.e.length > 0) {
@@ -755,6 +790,7 @@
           ${mazaBlock}
 
           <div>${defsHtml}</div>
+          ${enDefsHtml}
           ${examplesHtml}
         </article>
       `;
@@ -847,6 +883,36 @@
       }
     }
 
+    function syncEnFeatureUI() {
+      const btn = document.getElementById("btn-toggle-en-feature");
+      const box = document.getElementById("en-feat-box");
+      const icon = document.getElementById("en-feat-icon");
+      const label = document.getElementById("ui-en-feat-state");
+      const t = I18N[state.uiLang];
+      if (!btn || !box || !icon || !label) return;
+
+      const on = state.showEnglish;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      label.textContent = on ? t.enEnabledLabel : t.enDisabledLabel;
+      if (on) {
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/60 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 shadow-sm text-xs font-medium transition-all";
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-emerald-600 bg-emerald-600 transition-colors";
+        icon.classList.remove("hidden");
+      } else {
+        btn.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-emerald-300 dark:hover:border-emerald-700 text-xs font-medium text-slate-700 dark:text-slate-200 transition-all";
+        box.className = "inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 transition-colors";
+        icon.classList.add("hidden");
+      }
+    }
+
+    function toggleEnFeature() {
+      state.showEnglish = !state.showEnglish;
+      try { localStorage.setItem("lez_dict_en_enabled", state.showEnglish ? "1" : "0"); } catch (e) {}
+      syncEnFeatureUI();
+      renderResults();
+      if (state.refStack.length > 0) renderReferenceView();
+    }
+
     function toggleMazaFeature() {
       state.mazaEnabled = !state.mazaEnabled;
       if (!state.mazaEnabled) {
@@ -918,8 +984,10 @@
       document.getElementById("ui-settings-theme").textContent = t.settingsTheme;
       document.getElementById("ui-settings-keyboard").textContent = t.settingsKeyboard;
       document.getElementById("ui-settings-maza").textContent = t.settingsMaza;
+      document.getElementById("ui-settings-en").textContent = t.settingsEn;
       syncKeyboardUI();
       syncMazaFeatureUI();
+      syncEnFeatureUI();
       const installSpan = document.getElementById("ui-install-app");
       if (installSpan) installSpan.textContent = t.installApp;
 
@@ -1198,6 +1266,9 @@
 
         const savedMaza = localStorage.getItem("lez_dict_maza_enabled");
         if (savedMaza === "1") state.mazaEnabled = true;
+
+        const savedEn = localStorage.getItem("lez_dict_en_enabled");
+        if (savedEn === "1") state.showEnglish = true;
       } catch (e) {}
 
       if (Array.isArray(window.LEZGIAN_DICTIONARY)) {
@@ -1249,6 +1320,7 @@
 
       syncExamplesButton();
       syncMazaFeatureUI();
+      syncEnFeatureUI();
       setUiLang(state.uiLang, false);
       applyFilters(true);
     });
