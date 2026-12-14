@@ -2,7 +2,7 @@
 <html lang="ru" class="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Словарь</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="favicon.ico?v=2" sizes="any" />
@@ -33,6 +33,10 @@
     html {
       scrollbar-width: thin;
       scrollbar-color: #10b981 transparent;
+      touch-action: manipulation;
+    }
+    body {
+      touch-action: manipulation;
     }
     html.dark {
       scrollbar-color: #059669 #020617;
@@ -56,6 +60,164 @@
     }
     html.dark ::-webkit-scrollbar-thumb:hover {
       background: rgba(16, 185, 129, 0.65);
+    }
+    /* Модальное окно установки PWA при первом заходе */
+    #pwa-install-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    #pwa-install-modal.is-open {
+      display: flex;
+    }
+    .pwa-modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      border: 1px solid #e2e8f0;
+      position: relative;
+      animation: pwaFadeIn 0.2s ease-out;
+    }
+    html.dark .pwa-modal-card {
+      background: #0f172a;
+      color: #f1f5f9;
+      border-color: #1e293b;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    @keyframes pwaFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pwa-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pwa-close-btn:hover {
+      background: rgba(148, 163, 184, 0.16);
+      color: #0f172a;
+    }
+    html.dark .pwa-close-btn:hover {
+      color: #f8fafc;
+    }
+    .pwa-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      padding-right: 24px;
+    }
+    .pwa-app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    }
+    .pwa-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 2px 0;
+      line-height: 1.25;
+    }
+    .pwa-subtitle {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0;
+    }
+    html.dark .pwa-subtitle {
+      color: #94a3b8;
+    }
+    .pwa-desc {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #334155;
+      margin: 0 0 16px 0;
+    }
+    html.dark .pwa-desc {
+      color: #cbd5e1;
+    }
+    .pwa-manual-hint {
+      display: none;
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      margin-bottom: 14px;
+    }
+    html.dark .pwa-manual-hint {
+      background: rgba(6, 78, 59, 0.35);
+      color: #a7f3d0;
+      border-color: #065f46;
+    }
+    .pwa-manual-hint.is-visible {
+      display: block;
+    }
+    .pwa-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .pwa-btn-primary {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      background: #059669;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .pwa-btn-primary:hover {
+      background: #047857;
+    }
+    .pwa-btn-secondary {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: transparent;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .pwa-btn-secondary:hover {
+      background: #f1f5f9;
+    }
+    html.dark .pwa-btn-secondary {
+      border-color: #334155;
+      color: #cbd5e1;
+    }
+    html.dark .pwa-btn-secondary:hover {
+      background: #1e293b;
     }
   </style>
 </head>
@@ -118,7 +280,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
               </svg>
             </div>
-            <input id="dict-search" type="text" autocomplete="off" spellcheck="false"
+            <input id="dict-search" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search"
               placeholder="Введите слово на лезгинском (салам, кӀвал, salam) или русском (привет, дом)..."
               class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/70 pl-10 pr-10 py-2.5 text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 transition-all" />
             <button id="btn-clear-x" type="button" onclick="clearSearchInputOnly()" title="Очистить"
@@ -183,12 +345,49 @@
 
         <!-- Алфавитный указатель от А до Я -->
         <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-3.5 sm:p-4">
-          <div class="flex items-center justify-between gap-2 mb-2">
+          <div id="alpha-header" class="flex items-center justify-between gap-2 mb-2">
             <span id="ui-alpha-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
               Алфавит (А — Я)
             </span>
+            <button id="btn-toggle-alpha" type="button" onclick="toggleAlphabetBar()"
+              class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline transition-colors">
+              Скрыть
+            </button>
           </div>
           <div id="alphabet-bar" class="flex flex-wrap gap-1"></div>
+        </section>
+
+        <!-- Перевод длинных запросов через API -->
+        <section id="ai-translation-panel" class="hidden overflow-hidden rounded-2xl border border-emerald-200/70 dark:border-emerald-800/70 bg-white dark:bg-slate-900 shadow-sm" aria-labelledby="ai-translation-title">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-3">
+            <div class="flex min-w-0 items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white" aria-hidden="true">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3zM19 15l1.1 2.9L23 19l-2.9 1.1L19 23l-1.1-2.9L15 19l2.9-1.1L19 15z"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h2 id="ai-translation-title" class="text-sm font-bold text-slate-900 dark:text-slate-100">ИИ-обзор · Перевод</h2>
+                <p id="ai-translation-subtitle" class="text-xs text-slate-600 dark:text-slate-400">Перевод фраз и длинных слов с помощью API</p>
+              </div>
+            </div>
+            <button id="btn-ai-translate" type="button" onclick="translateSearchQuery()"
+              class="shrink-0 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors">
+              Перевести
+            </button>
+          </div>
+          <div id="ai-translation-content" class="hidden space-y-3 p-4" aria-live="polite">
+            <div>
+              <p id="ai-source-label" class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Исходный текст</p>
+              <p id="ai-translation-source" class="text-sm text-slate-700 dark:text-slate-300"></p>
+            </div>
+            <div id="ai-translation-result-wrap" class="hidden border-t border-slate-100 dark:border-slate-800 pt-3">
+              <p id="ai-result-label" class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Перевод</p>
+              <p id="ai-translation-result" class="text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100"></p>
+            </div>
+            <p id="ai-translation-status" class="hidden text-sm text-slate-600 dark:text-slate-400"></p>
+            <p id="ai-translation-privacy" class="text-[11px] text-slate-400 dark:text-slate-500">Текст запроса будет отправлен в сервис перевода Hugging Face.</p>
+          </div>
         </section>
 
         <!-- Список карточек словаря -->
@@ -365,6 +564,16 @@
         iosInstallHint: "Нажмите «Поделиться» → «На экран «Домой»»",
         offlineReady: "Словарь сохранён для работы офлайн",
         loading: "Загрузка словаря...",
+        aiTitle: "ИИ-обзор · Перевод",
+        aiTranslationSubtitle: "Перевод фраз и длинных слов с помощью API",
+        aiTranslate: "Перевести",
+        aiTranslating: "Переводим…",
+        aiSource: "Исходный текст",
+        aiResult: "Перевод",
+        aiPrivacy: "Текст запроса будет отправлен в сервис перевода Hugging Face.",
+        aiError: "Не удалось получить перевод. Попробуйте ещё раз позже.",
+        aiTimeout: "Перевод занимает слишком много времени. Попробуйте ещё раз.",
+        aiNoResult: "Сервис не вернул перевод. Попробуйте ещё раз.",
         dataMissing: "Файл dictionary_data.js не найден. Запустите build_dictionary.py."
       },
       en: {
@@ -406,6 +615,16 @@
         iosInstallHint: "Tap Share → Add to Home Screen",
         offlineReady: "Dictionary cached for offline use",
         loading: "Loading dictionary...",
+        aiTitle: "AI Overview · Translation",
+        aiTranslationSubtitle: "Translate phrases and long words with the API",
+        aiTranslate: "Translate",
+        aiTranslating: "Translating…",
+        aiSource: "Source text",
+        aiResult: "Translation",
+        aiPrivacy: "Your query will be sent to the Hugging Face translation service.",
+        aiError: "Could not get a translation. Please try again later.",
+        aiTimeout: "Translation is taking too long. Please try again.",
+        aiNoResult: "The service returned no translation. Please try again.",
         dataMissing: "dictionary_data.js not found. Please run build_dictionary.py."
       }
     };
@@ -432,6 +651,7 @@
       wordMap: new Map(),
       filtered: [],
       letterCounts: {},
+      translation: { query: "", result: "", status: "idle" },
       refStack: [],
       savedScrollY: 0,
       isLoadingMore: false,
@@ -439,6 +659,124 @@
     };
 
     let searchTimer = null;
+    let translationController = null;
+    let translationRequestId = 0;
+
+    const TRANSLATION_API = "https://leks-forever-lez-rus-2.hf.space/gradio_api/call/translate";
+
+    function shouldOfferTranslation(query) {
+      const text = query.trim();
+      return text.split(/\s+/).filter(Boolean).length > 1 || Array.from(text).length >= 20;
+    }
+
+    function syncTranslationPanel() {
+      const query = document.getElementById("dict-search").value.trim();
+      const panel = document.getElementById("ai-translation-panel");
+      const content = document.getElementById("ai-translation-content");
+      if (!panel || !content) return;
+
+      const eligible = shouldOfferTranslation(query);
+      panel.classList.toggle("hidden", !eligible);
+
+      if (query !== state.translation.query && state.translation.status !== "idle") {
+        translationRequestId++;
+        if (translationController) translationController.abort();
+        translationController = null;
+        state.translation = { query: "", result: "", status: "idle" };
+      }
+
+      const t = I18N[state.uiLang];
+      document.getElementById("ai-translation-title").textContent = t.aiTitle;
+      document.getElementById("ai-translation-subtitle").textContent = t.aiTranslationSubtitle;
+      document.getElementById("btn-ai-translate").textContent =
+        state.translation.status === "loading" ? t.aiTranslating : t.aiTranslate;
+      document.getElementById("btn-ai-translate").disabled = state.translation.status === "loading";
+      document.getElementById("ai-source-label").textContent = t.aiSource;
+      document.getElementById("ai-result-label").textContent = t.aiResult;
+      document.getElementById("ai-translation-privacy").textContent = t.aiPrivacy;
+      document.getElementById("ai-translation-source").textContent =
+        state.translation.query || query;
+      document.getElementById("ai-translation-result").textContent = state.translation.result;
+
+      const resultWrap = document.getElementById("ai-translation-result-wrap");
+      const status = document.getElementById("ai-translation-status");
+      resultWrap.classList.toggle("hidden", state.translation.status !== "complete");
+      status.classList.toggle("hidden", state.translation.status !== "loading" && state.translation.status !== "error");
+      status.textContent = state.translation.status === "loading"
+        ? t.aiTranslating
+        : state.translation.status === "error"
+          ? state.translation.error === "timeout" ? t.aiTimeout
+            : state.translation.error === "empty" ? t.aiNoResult : t.aiError
+          : "";
+      content.classList.toggle("hidden", state.translation.status === "idle");
+    }
+
+    function readGradioTranslation(stream) {
+      for (const block of stream.split(/\r?\n\r?\n/)) {
+        const lines = block.split(/\r?\n/);
+        const event = lines.find(line => line.startsWith("event:"))?.slice(6).trim();
+        const data = lines.filter(line => line.startsWith("data:"))
+          .map(line => line.slice(5).trim())
+          .join("\n");
+        if (event === "error") throw new Error("translation_failed");
+        if (event === "complete") {
+          const output = JSON.parse(data);
+          if (Array.isArray(output) && typeof output[0] === "string" && output[0].trim()) {
+            return output[0].trim();
+          }
+          throw new Error("translation_empty");
+        }
+      }
+      throw new Error("translation_empty");
+    }
+
+    async function translateSearchQuery() {
+      const query = document.getElementById("dict-search").value.trim();
+      if (!shouldOfferTranslation(query) || state.translation.status === "loading") return;
+
+      if (translationController) translationController.abort();
+      const controller = new AbortController();
+      translationController = controller;
+      const requestId = ++translationRequestId;
+      const timeout = setTimeout(() => controller.abort(), 90000);
+      state.translation = { query, result: "", status: "loading" };
+      syncTranslationPanel();
+
+      try {
+        const startResponse = await fetch(TRANSLATION_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: [query] }),
+          signal: controller.signal
+        });
+        if (!startResponse.ok) throw new Error("translation_failed");
+        const { event_id: eventId } = await startResponse.json();
+        if (typeof eventId !== "string" || !eventId) throw new Error("translation_failed");
+
+        const resultResponse = await fetch(`${TRANSLATION_API}/${encodeURIComponent(eventId)}`, {
+          signal: controller.signal
+        });
+        if (!resultResponse.ok) throw new Error("translation_failed");
+        const result = readGradioTranslation(await resultResponse.text());
+        if (requestId !== translationRequestId) return;
+        state.translation = { query, result, status: "complete" };
+      } catch (error) {
+        if (requestId !== translationRequestId) return;
+        state.translation = {
+          query,
+          result: "",
+          status: "error",
+          error: error.name === "AbortError" ? "timeout" :
+            error.message === "translation_empty" ? "empty" : "failed"
+        };
+      } finally {
+        clearTimeout(timeout);
+        if (requestId === translationRequestId) {
+          translationController = null;
+          syncTranslationPanel();
+        }
+      }
+    }
 
     // Карты раскладки QWERTY <-> ЙЦУКЕН (поиск при забытой раскладке)
     const EN_TO_RU_MAP = {
@@ -653,6 +991,7 @@
     }
 
     function renderResults() {
+      syncTranslationPanel();
       const t = I18N[state.uiLang];
       const totalEntries = state.entries.length;
       const totalMatched = state.filtered.length;
@@ -988,6 +1327,7 @@
       syncKeyboardUI();
       syncMazaFeatureUI();
       syncEnFeatureUI();
+      syncTranslationPanel();
       const installSpan = document.getElementById("ui-install-app");
       if (installSpan) installSpan.textContent = t.installApp;
 
@@ -1280,9 +1620,26 @@
       const searchEl = document.getElementById("dict-search");
       searchEl.addEventListener("input", () => {
         state.query = searchEl.value;
+        syncTranslationPanel();
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => applyFilters(true), 120);
       });
+      searchEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          clearTimeout(searchTimer);
+          state.query = searchEl.value;
+          applyFilters(true);
+          if (shouldOfferTranslation(searchEl.value)) {
+            void translateSearchQuery();
+          }
+          searchEl.blur();
+        }
+      });
+
+      // Запрет жеста масштабирования (pinch-to-zoom) в Safari iOS
+      document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+      document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
 
       // Поддержка системной кнопки «Назад» (телефон / браузер) и клавиши Escape для отсылок
       window.addEventListener("popstate", (e) => {
@@ -1322,8 +1679,176 @@
       syncMazaFeatureUI();
       syncEnFeatureUI();
       setUiLang(state.uiLang, false);
+      initAlphabetToggle();
       applyFilters(true);
     });
+
+    function syncAlphabetToggleUI() {
+      const bar = document.getElementById("alphabet-bar");
+      const btn = document.getElementById("btn-toggle-alpha");
+      const header = document.getElementById("alpha-header");
+      if (!bar || !btn) return;
+      const hidden = bar.classList.contains("hidden");
+      const en = (typeof state !== "undefined" && state.uiLang === "en");
+      btn.textContent = hidden ? (en ? "Show" : "Показать") : (en ? "Hide" : "Скрыть");
+      if (header) {
+        header.classList.toggle("mb-2", !hidden);
+      }
+    }
+
+    function toggleAlphabetBar() {
+      const bar = document.getElementById("alphabet-bar");
+      if (!bar) return;
+      const nextHidden = !bar.classList.contains("hidden");
+      bar.classList.toggle("hidden", nextHidden);
+      try { localStorage.setItem("lez_dict_alpha_hidden", nextHidden ? "1" : "0"); } catch (e) {}
+      syncAlphabetToggleUI();
+    }
+
+    function initAlphabetToggle() {
+      const bar = document.getElementById("alphabet-bar");
+      if (!bar) return;
+      let hidden = false;
+      try { hidden = localStorage.getItem("lez_dict_alpha_hidden") === "1"; } catch (e) {}
+      bar.classList.toggle("hidden", hidden);
+      syncAlphabetToggleUI();
+    }
+
+    // === Окно сохранения как приложения (PWA) при первом заходе ===
+    (function initPwaInstallPrompt() {
+      const STORAGE_KEY = "lez_dict_install_prompt_seen";
+      let deferredPrompt = null;
+
+      function isStandalone() {
+        return window.matchMedia("(display-mode: standalone)").matches ||
+               window.navigator.standalone === true;
+      }
+
+      function isIos() {
+        return /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+      }
+
+      function getLang() {
+        return (typeof state !== "undefined" && state.uiLang === "en") ? "en" : "ru";
+      }
+
+      function getModalEls() {
+        return {
+          modal: document.getElementById("pwa-install-modal"),
+          title: document.getElementById("pwa-title"),
+          subtitle: document.getElementById("pwa-subtitle"),
+          desc: document.getElementById("pwa-desc"),
+          hint: document.getElementById("pwa-manual-hint"),
+          btnInstall: document.getElementById("pwa-btn-install"),
+          btnLater: document.getElementById("pwa-btn-later"),
+          btnClose: document.getElementById("pwa-btn-close"),
+        };
+      }
+
+      function applyTexts() {
+        const els = getModalEls();
+        if (!els.modal) return;
+        const en = getLang() === "en";
+        els.title.textContent = en ? "Save as App" : "Сохранить как приложение";
+        els.subtitle.textContent = en ? "Lezgian Dictionary" : "Лезгинский словарь";
+        els.desc.textContent = en
+          ? "Add the dictionary to your home screen for instant access and offline use."
+          : "Добавьте словарь на экран устройства для быстрого запуска и работы без интернета.";
+        els.btnInstall.textContent = en ? "Save" : "Сохранить";
+        els.btnLater.textContent = en ? "Later" : "Позже";
+        if (isIos()) {
+          els.hint.innerHTML = en
+            ? 'Tap <b>Share</b> (↑) at the bottom of Safari, then select <b>Add to Home Screen</b>.'
+            : 'Нажмите <b>Поделиться</b> (↑) внизу экрана Safari и выберите <b>На экран «Домой»</b>.';
+        } else {
+          els.hint.innerHTML = en
+            ? 'Open your browser menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>.'
+            : 'Откройте меню браузера (⋮) и выберите <b>Установить приложение</b> или <b>На главный экран</b>.';
+        }
+      }
+
+      function markSeen() {
+        try { localStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
+      }
+
+      function openModal() {
+        const els = getModalEls();
+        if (!els.modal || isStandalone()) return;
+        applyTexts();
+        els.modal.classList.add("is-open");
+      }
+
+      function closeModal() {
+        const els = getModalEls();
+        if (!els.modal) return;
+        els.modal.classList.remove("is-open");
+        markSeen();
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        closeModal();
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        }
+
+        const els = getModalEls();
+        if (!els.modal) return;
+
+        els.btnClose.addEventListener("click", closeModal);
+        els.btnLater.addEventListener("click", closeModal);
+        els.modal.addEventListener("click", (e) => {
+          if (e.target === els.modal) closeModal();
+        });
+
+        els.btnInstall.addEventListener("click", async () => {
+          if (deferredPrompt) {
+            try {
+              deferredPrompt.prompt();
+              await deferredPrompt.userChoice;
+            } catch (err) {}
+            deferredPrompt = null;
+            closeModal();
+          } else {
+            els.hint.classList.add("is-visible");
+          }
+        });
+
+        let alreadySeen = false;
+        try { alreadySeen = localStorage.getItem(STORAGE_KEY) === "1"; } catch (e) {}
+        if (!alreadySeen && !isStandalone()) {
+          setTimeout(openModal, 700);
+        }
+      });
+    })();
   </script>
+
+  <!-- Модальное окно установки как приложения при первом заходе -->
+  <div id="pwa-install-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-title">
+    <div class="pwa-modal-card">
+      <button id="pwa-btn-close" type="button" class="pwa-close-btn" aria-label="Закрыть">&times;</button>
+      <div class="pwa-header">
+        <img src="icon-192.png" alt="Словарь" class="pwa-app-icon" />
+        <div>
+          <h2 id="pwa-title" class="pwa-title">Сохранить как приложение</h2>
+          <p id="pwa-subtitle" class="pwa-subtitle">Лезгинский словарь</p>
+        </div>
+      </div>
+      <p id="pwa-desc" class="pwa-desc">Добавьте словарь на экран устройства для быстрого запуска и работы без интернета.</p>
+      <div id="pwa-manual-hint" class="pwa-manual-hint"></div>
+      <div class="pwa-actions">
+        <button id="pwa-btn-install" type="button" class="pwa-btn-primary">Сохранить</button>
+        <button id="pwa-btn-later" type="button" class="pwa-btn-secondary">Позже</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
