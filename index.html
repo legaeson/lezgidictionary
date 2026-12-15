@@ -25,6 +25,208 @@
       font-feature-settings: "kern" 1, "liga" 0;
       letter-spacing: 0.01em;
     }
+    .dict-tag {
+      font-style: italic;
+      font-weight: 400;
+      color: #64748b;
+    }
+    html.dark .dict-tag {
+      color: #94a3b8;
+    }
+    .dict-ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15em;
+      padding: 0.02em 0.42em;
+      margin: 0 0.08em;
+      border-radius: 0.35em;
+      font-size: 0.92em;
+      line-height: 1.35;
+      font-weight: 500;
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid rgba(167, 243, 208, 0.8);
+      transition: background-color 150ms ease;
+    }
+    .dict-ref-link:hover {
+      background-color: #d1fae5;
+    }
+    html.dark .dict-ref-link {
+      background-color: rgba(6, 78, 59, 0.45);
+      color: #6ee7b7;
+      border-color: rgba(6, 95, 70, 0.7);
+    }
+    html.dark .dict-ref-link:hover {
+      background-color: rgba(6, 78, 59, 0.8);
+    }
+    .dict-en-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      margin-top: 0.875rem;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.75rem;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .dict-en-block.dict-en-multi {
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    html.dark .dict-en-block {
+      background-color: rgba(2, 6, 23, 0.45);
+      border-color: #1e293b;
+    }
+    .dict-en-badge {
+      flex-shrink: 0;
+      margin-top: 0.12rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.35rem;
+      font-size: 0.6875rem;
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background-color: #e2e8f0;
+      color: #475569;
+    }
+    .dict-en-multi .dict-en-badge {
+      margin-top: 0;
+    }
+    html.dark .dict-en-badge {
+      background-color: #1e293b;
+      color: #94a3b8;
+    }
+    .dict-en-body {
+      min-width: 0;
+      width: 100%;
+      flex: 1;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #334155;
+    }
+    html.dark .dict-en-body {
+      color: #cbd5e1;
+    }
+    .dict-summary {
+      line-height: 1.65;
+    }
+    .dict-sep {
+      color: #cbd5e1;
+      margin: 0 0.35rem;
+      user-select: none;
+    }
+    html.dark .dict-sep {
+      color: #475569;
+    }
+    .dict-detail-wrap {
+      margin-top: 0.625rem;
+      padding-top: 0.625rem;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    html.dark .dict-detail-wrap {
+      border-top-color: rgba(30, 41, 59, 0.8);
+    }
+    .dict-def-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .dict-def-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .dict-def-num {
+      flex-shrink: 0;
+      min-width: 1.35rem;
+      text-align: right;
+      font-size: 0.8em;
+      font-weight: 600;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+    html.dark .dict-def-num {
+      color: #94a3b8;
+    }
+    .dict-def-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .dict-def-lead {
+      margin-bottom: 0.25rem;
+    }
+    .dict-homonym-sep {
+      border-top: 1px dashed #e2e8f0;
+      margin: 0.35rem 0;
+    }
+    html.dark .dict-homonym-sep {
+      border-top-color: #334155;
+    }
+    .dict-inline-ex-list {
+      margin-top: 0.35rem;
+      padding-left: 0.7rem;
+      border-left: 2px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+    html.dark .dict-inline-ex-list {
+      border-left-color: #334155;
+    }
+    .dict-inline-ex-item {
+      font-size: 0.875em;
+      line-height: 1.5;
+      color: #475569;
+    }
+    html.dark .dict-inline-ex-item {
+      color: #94a3b8;
+    }
+    .dict-inline-kw {
+      font-weight: 500;
+      color: #1e293b;
+    }
+    html.dark .dict-inline-kw {
+      color: #e2e8f0;
+    }
+    .dict-idioms-block {
+      margin-top: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.625rem;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    html.dark .dict-idioms-block {
+      background-color: rgba(2, 6, 23, 0.35);
+      border-color: #1e293b;
+    }
+    .dict-idioms-title {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 0.25rem;
+    }
+    html.dark .dict-idioms-title {
+      color: #94a3b8;
+    }
+    .dict-idioms-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+    .dict-idioms-item {
+      font-size: 0.875em;
+      line-height: 1.5;
+      color: #475569;
+    }
+    html.dark .dict-idioms-item {
+      color: #cbd5e1;
+    }
     .dict-card {
       content-visibility: auto;
       contain-intrinsic-size: auto 130px;
@@ -1062,23 +1264,15 @@
         ? `<span class="px-2 py-0.5 text-xs font-mono rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">${escapeHtml(item.g)}</span>`
         : "";
 
-      const defsHtml = item.d.length === 1
-        ? `<p class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">${formatDefinition(item.d[0])}</p>`
-        : `<ol class="space-y-1 text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed list-decimal list-inside">
-            ${item.d.map(d => `<li>${formatDefinition(d)}</li>`).join("")}
-           </ol>`;
+      const defsHtml = `<div class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">${renderDefinitions(item.d, false, item.w)}</div>`;
 
       let enDefsHtml = "";
       if ((state.showEnglish || state.uiLang === "en") && item.de.length > 0) {
-        const enList = item.de.length === 1
-          ? `<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${formatDefinition(item.de[0])}</p>`
-          : `<ol class="space-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-decimal list-inside">
-              ${item.de.map(d => `<li>${formatDefinition(d)}</li>`).join("")}
-             </ol>`;
+        const isMultiEn = item.de.length > 1 || (item.de[0] && item.de[0].length > 110);
         enDefsHtml = `
-          <div class="pt-2.5 mt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-1">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">EN</div>
-            ${enList}
+          <div class="dict-en-block${isMultiEn ? " dict-en-multi" : ""}">
+            <span class="dict-en-badge">EN</span>
+            <div class="dict-en-body">${renderDefinitions(item.de, true, item.w)}</div>
           </div>
         `;
       }
@@ -1096,8 +1290,8 @@
                 const trl = state.uiLang === "en" ? (pair[2] || pair[1] || "") : (pair[1] || "");
                 return `
                   <div class="pl-3 border-l-2 border-emerald-400/70 dark:border-emerald-600/70 text-xs sm:text-sm">
-                    <span class="font-medium text-slate-800 dark:text-slate-200">${escapeHtml(src)}</span>
-                    ${trl ? `<span class="text-slate-400 mx-1.5">—</span><span class="text-slate-600 dark:text-slate-400">${escapeHtml(trl)}</span>` : ""}
+                    <span class="font-medium text-slate-800 dark:text-slate-200">${formatDefinition(src)}</span>
+                    ${trl ? `<span class="text-slate-400 mx-1.5">—</span><span class="text-slate-600 dark:text-slate-400">${formatDefinition(trl)}</span>` : ""}
                   </div>
                 `;
               }).join("")}
@@ -1423,15 +1617,266 @@
       }, 2500);
     }
 
-    function formatDefinition(text) {
-      return escapeHtml(text).replace(/\{([^}]+)\}/g, (_, refRaw) => {
-        const cleanLabel = refRaw.trim();
-        const targetWord = normalizeQuery(cleanLabel.replace(/\s+(I|II|III|IV|V)$/, ""));
-        if (state.wordMap.has(targetWord)) {
-          return `<button type="button" onclick="openReference(this.dataset.word)" data-word="${escapeHtml(targetWord)}" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 mx-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900 border border-emerald-200/70 dark:border-emerald-800/70 font-medium text-xs sm:text-sm transition-colors">→ ${escapeHtml(cleanLabel)}</button>`;
+    function splitSemicolonsTopLevel(text) {
+      const parts = [];
+      let cur = "";
+      let depth = 0;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (ch === "(") depth++;
+        else if (ch === ")" && depth > 0) depth--;
+        if (ch === ";" && depth === 0) {
+          if (cur.trim()) parts.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
         }
-        return escapeHtml(cleanLabel);
+      }
+      if (cur.trim()) parts.push(cur.trim());
+      return parts;
+    }
+
+    function getHeadwordStem(hw) {
+      if (!hw) return "";
+      const clean = hw.toLowerCase().replace(/[!?.]+$/, "").split(/[\s,]/)[0];
+      if (clean.length < 3) return clean;
+      if (clean.length >= 5 && /(ун|ин|вал|из|даказ|вилелди)$/.test(clean)) {
+        return clean.slice(0, -2);
+      }
+      return clean;
+    }
+
+    function isLikelyLezgianExample(seg, stem) {
+      if (seg.length < 10) return false;
+      const lower = seg.toLowerCase();
+      if (/^[а-яё]\)/.test(lower)) return false;
+      const firstWords = lower.split(/\s+/).slice(0, 5).join(" ");
+      if (stem && stem.length >= 3) {
+        const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        if (new RegExp(`(^|[^а-яёӀ])${escaped}`, "i").test(firstWords)) {
+          return true;
+        }
+      }
+      if (/(кӀ|тӀ|пӀ|цӀ|чӀ|гъ|гь|къ|кь|уь|хъ|хь)/.test(firstWords)) {
+        return true;
+      }
+      return false;
+    }
+
+    function highlightHeadwordInHtml(html, stem) {
+      if (!stem || stem.length < 3) return html;
+      const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`(^|[^а-яА-ЯёЁӀa-zA-Z])(${escaped}[а-яА-ЯёЁӀ]*)`, "gi");
+      return html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => {
+        if (tag) return tag;
+        return txt.replace(re, `$1<span class="dict-inline-kw">$2</span>`);
       });
+    }
+
+    function renderIdiomsBlock(rawIdioms, headword, isEn) {
+      const cleaned = rawIdioms.replace(/♦/g, ";").trim();
+      if (!cleaned) return "";
+      const stem = getHeadwordStem(headword);
+      const rawSegs = splitSemicolonsTopLevel(cleaned);
+      const items = [];
+      for (const seg of rawSegs) {
+        if (items.length === 0 || isEn || isLikelyLezgianExample(seg, stem)) {
+          items.push(seg);
+        } else {
+          items[items.length - 1] += "; " + seg;
+        }
+      }
+      const title = (isEn || state.uiLang === "en") ? "♦ Idioms" : "♦ Фразеологизмы";
+      const rows = items.map(it => {
+        const cleanIt = it.replace(/\.$/, "");
+        const html = isEn
+          ? formatDefinition(cleanIt)
+          : highlightHeadwordInHtml(formatDefinition(cleanIt), stem);
+        return `<div class="dict-idioms-item">${html}</div>`;
+      }).join("");
+      return `<div class="dict-idioms-block"><div class="dict-idioms-title">${title}</div><div class="dict-idioms-list">${rows}</div></div>`;
+    }
+
+    function formatDetailBody(text, headword, isEn) {
+      const diamondIdx = text.indexOf("♦");
+      let mainText = text;
+      let idiomsHtml = "";
+      if (diamondIdx !== -1) {
+        mainText = text.slice(0, diamondIdx).replace(/[;\s]+$/, "").trim();
+        const idiomsRaw = text.slice(diamondIdx + 1).trim();
+        idiomsHtml = renderIdiomsBlock(idiomsRaw, headword, isEn);
+      }
+      if (isEn) {
+        const mainHtml = mainText ? `<div>${formatDefinition(mainText)}</div>` : "";
+        return mainHtml + idiomsHtml;
+      }
+      if (!mainText) return idiomsHtml;
+      const segs = splitSemicolonsTopLevel(mainText);
+      if (segs.length < 2) return `<div>${formatDefinition(mainText)}</div>` + idiomsHtml;
+      const stem = getHeadwordStem(headword);
+      const glosses = [segs[0]];
+      const examples = [];
+      let inExamples = false;
+      for (let i = 1; i < segs.length; i++) {
+        const isEx = isLikelyLezgianExample(segs[i], stem);
+        if (!inExamples && isEx) {
+          inExamples = true;
+          examples.push(segs[i]);
+        } else if (inExamples) {
+          if (isEx) {
+            examples.push(segs[i]);
+          } else {
+            examples[examples.length - 1] += "; " + segs[i];
+          }
+        } else {
+          glosses.push(segs[i]);
+        }
+      }
+      if (examples.length > 0 && glosses.length > 0) {
+        const lastGloss = glosses[glosses.length - 1];
+        const colonIdx = lastGloss.indexOf(": ");
+        if (colonIdx > 0) {
+          const afterColon = lastGloss.slice(colonIdx + 2).trim();
+          if (isLikelyLezgianExample(afterColon, stem)) {
+            glosses[glosses.length - 1] = lastGloss.slice(0, colonIdx).trim();
+            examples.unshift(afterColon);
+          }
+        }
+      }
+      if (examples.length === 0) return `<div>${formatDefinition(mainText)}</div>` + idiomsHtml;
+      const glossHtml = formatDefinition(glosses.join("; "));
+      const exHtml = examples.map(ex => {
+        const cleanEx = ex.replace(/\.$/, "");
+        const formatted = highlightHeadwordInHtml(formatDefinition(cleanEx), stem);
+        return `<div class="dict-inline-ex-item">${formatted}</div>`;
+      }).join("");
+      return `<div>${glossHtml}</div><div class="dict-inline-ex-list">${exHtml}</div>` + idiomsHtml;
+    }
+
+    function splitInlineNumbered(text) {
+      const re = /(^|[\s;:.])(\d+)\)\s+/g;
+      const matches = [];
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        matches.push({
+          start: m.index + m[1].length,
+          end: re.lastIndex,
+          num: m[2] + ")"
+        });
+      }
+      if (matches.length < 2 || matches[0].num !== "1)") return null;
+      const lead = text.slice(0, matches[0].start).trim();
+      const parts = matches.map((cur, idx) => {
+        const nextStart = idx + 1 < matches.length ? matches[idx + 1].start : text.length;
+        return {
+          num: cur.num,
+          body: text.slice(cur.end, nextStart).trim()
+        };
+      }).filter(p => p.body.length > 0);
+      if (parts.length < 2) return null;
+      return { lead, parts };
+    }
+
+    function renderSingleDetail(text, headword, isEn) {
+      const split = splitInlineNumbered(text);
+      if (split) {
+        const leadHtml = split.lead
+          ? `<div class="dict-def-lead">${formatDefinition(split.lead)}</div>`
+          : "";
+        const rowsHtml = split.parts.map(p =>
+          `<div class="dict-def-row"><span class="dict-def-num">${p.num}</span><span class="dict-def-text">${formatDetailBody(p.body, headword, isEn)}</span></div>`
+        ).join("");
+        return `<div>${leadHtml}<div class="dict-def-list">${rowsHtml}</div></div>`;
+      }
+      const leadNum = text.match(/^\s*(\d+[\.\)])\s+([\s\S]+)$/);
+      if (leadNum) {
+        return `<div class="dict-def-row"><span class="dict-def-num">${leadNum[1]}</span><span class="dict-def-text">${formatDetailBody(leadNum[2], headword, isEn)}</span></div>`;
+      }
+      return `<div>${formatDetailBody(text, headword, isEn)}</div>`;
+    }
+
+    function renderDefinitions(items, isEn, headword) {
+      if (!items || items.length === 0) return "";
+      if (items.length === 1) {
+        return renderSingleDetail(items[0], headword, isEn);
+      }
+
+      if (isEn) {
+        const hasOwnNums = items.some(s => /^\s*\d+[\.\)]\s+/.test(s));
+        const parts = [];
+        items.forEach((s, idx) => {
+          const m = s.match(/^\s*(\d+[\.\)])\s+([\s\S]+)$/);
+          if (idx > 0 && m && /^1[\.\)]$/.test(m[1])) {
+            parts.push('<div class="dict-homonym-sep"></div>');
+          }
+          const split = splitInlineNumbered(s);
+          if (split) {
+            parts.push(renderSingleDetail(s, headword, true));
+            return;
+          }
+          if (m) {
+            parts.push(`<div class="dict-def-row"><span class="dict-def-num">${m[1]}</span><span class="dict-def-text">${formatDetailBody(m[2], headword, true)}</span></div>`);
+          } else {
+            const num = hasOwnNums ? "·" : `${idx + 1}.`;
+            parts.push(`<div class="dict-def-row"><span class="dict-def-num">${num}</span><span class="dict-def-text">${formatDetailBody(s, headword, true)}</span></div>`);
+          }
+        });
+        return `<div class="dict-def-list">${parts.join("")}</div>`;
+      }
+
+      const shortItems = [];
+      const detailItems = [];
+      for (const raw of items) {
+        const s = raw.trim();
+        const isNumbered = /^\s*\d+[\.\)]\s+/.test(s) || splitInlineNumbered(s) !== null;
+        const hasInlineEx = splitSemicolonsTopLevel(s).length >= 2 && s.length > 55;
+        const isLong = s.length > 95;
+        if (isNumbered || hasInlineEx || isLong) {
+          detailItems.push(s);
+        } else {
+          shortItems.push(s);
+        }
+      }
+
+      const renderDetailsList = (list) => {
+        const chunks = [];
+        list.forEach((s, idx) => {
+          if (idx > 0 && (/^\s*1[\.\)]\s+/.test(s) || splitInlineNumbered(s) !== null)) {
+            chunks.push('<div class="dict-homonym-sep"></div>');
+          }
+          chunks.push(renderSingleDetail(s, headword, false));
+        });
+        return chunks.join("");
+      };
+
+      if (shortItems.length === 0) {
+        return `<div class="dict-def-list">${renderDetailsList(detailItems)}</div>`;
+      }
+
+      const summaryHtml = `<div class="dict-summary">${shortItems.map(formatDefinition).join('<span class="dict-sep">·</span>')}</div>`;
+      if (detailItems.length === 0) {
+        return summaryHtml;
+      }
+
+      const detailsHtml = `<div class="dict-detail-wrap">${renderDetailsList(detailItems)}</div>`;
+      return summaryHtml + detailsHtml;
+    }
+
+    function formatDefinition(text) {
+      return escapeHtml(text)
+        .replace(/&lt;((?:(?!&lt;|&gt;).)+)&gt;/g, (_, rawTag) => {
+          const tag = rawTag.trim();
+          return `<span class="dict-tag">${tag}</span>`;
+        })
+        .replace(/\{([^}]+)\}/g, (_, refRaw) => {
+          const cleanLabel = refRaw.trim();
+          const targetWord = normalizeQuery(cleanLabel.replace(/\s+(I|II|III|IV|V)$/, ""));
+          if (state.wordMap.has(targetWord)) {
+            return `<button type="button" onclick="openReference(this.dataset.word)" data-word="${escapeHtml(targetWord)}" class="dict-ref-link">→ ${escapeHtml(cleanLabel)}</button>`;
+          }
+          return escapeHtml(cleanLabel);
+        })
+        .replace(/<\/button>\s+([.,;:!?])/g, "</button>$1");
     }
 
     function openReference(word, fromPopState = false) {
