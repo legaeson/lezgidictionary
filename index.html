@@ -421,6 +421,364 @@
     html.dark .pwa-btn-secondary:hover {
       background: #1e293b;
     }
+
+    /* Гибридный блок: быстрая выжимка + ИИ-перевод */
+    .ov-panel {
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    html.dark .ov-panel {
+      background: #0f172a;
+      border-color: rgba(16, 185, 129, 0.28);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+    .ov-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.16);
+    }
+    html.dark .ov-header {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.42) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border-bottom-color: rgba(16, 185, 129, 0.18);
+    }
+    .ov-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+    .ov-badge-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+      border-radius: 0.625rem;
+      background: #059669;
+      color: #ffffff;
+    }
+    .ov-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #0f172a;
+    }
+    html.dark .ov-title {
+      color: #f8fafc;
+    }
+    .ov-subtitle {
+      font-size: 0.75rem;
+      line-height: 1.3;
+      color: #475569;
+    }
+    html.dark .ov-subtitle {
+      color: #94a3b8;
+    }
+    .ov-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .ov-dir-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.5rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .ov-dir-btn:hover {
+      border-color: #10b981;
+      background: #f8fafc;
+    }
+    html.dark .ov-dir-btn {
+      background: #1e293b;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    html.dark .ov-dir-btn:hover {
+      border-color: #10b981;
+      background: #0f172a;
+    }
+    .ov-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.5rem;
+      background: #059669;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: background-color 150ms ease;
+    }
+    .ov-btn-primary:hover:not(:disabled) {
+      background: #047857;
+    }
+    .ov-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      background: rgba(255, 255, 255, 0.85);
+      color: #047857;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .ov-btn-ghost:hover:not(:disabled) {
+      background: #ffffff;
+      border-color: #059669;
+    }
+    html.dark .ov-btn-ghost {
+      background: rgba(6, 78, 59, 0.4);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+    html.dark .ov-btn-ghost:hover:not(:disabled) {
+      background: rgba(6, 78, 59, 0.75);
+    }
+    .ov-body {
+      padding: 0.95rem 1rem 1rem;
+    }
+    .ov-dict-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .ov-dict-word {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    html.dark .ov-dict-word {
+      color: #f8fafc;
+    }
+    .ov-dict-ipa {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    html.dark .ov-dict-ipa {
+      color: #94a3b8;
+    }
+    .ov-dict-grammar {
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.375rem;
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+    html.dark .ov-dict-grammar {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    .ov-dict-gloss {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+    html.dark .ov-dict-gloss {
+      color: #e2e8f0;
+    }
+    .ov-dict-example {
+      margin-top: 0.55rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid rgba(16, 185, 129, 0.75);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #475569;
+    }
+    html.dark .ov-dict-example {
+      color: #cbd5e1;
+    }
+    .ov-section-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 0.35rem;
+    }
+    html.dark .ov-section-label {
+      color: #94a3b8;
+    }
+    .ov-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+    .ov-chip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.625rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      text-align: left;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .ov-chip:hover {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    html.dark .ov-chip {
+      border-color: #1e293b;
+      background: rgba(2, 6, 23, 0.55);
+    }
+    html.dark .ov-chip:hover {
+      border-color: #10b981;
+      background: rgba(6, 78, 59, 0.4);
+    }
+    .ov-chip-word {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #047857;
+    }
+    html.dark .ov-chip-word {
+      color: #6ee7b7;
+    }
+    .ov-chip-gloss {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    html.dark .ov-chip-gloss {
+      color: #94a3b8;
+    }
+    .ov-ai-source {
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-bottom: 0.55rem;
+    }
+    html.dark .ov-ai-source {
+      color: #94a3b8;
+    }
+    .ov-ai-result-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .ov-ai-result {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    html.dark .ov-ai-result {
+      color: #f8fafc;
+    }
+    .ov-copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+    .ov-copy-btn:hover {
+      border-color: #10b981;
+      color: #047857;
+    }
+    html.dark .ov-copy-btn {
+      border-color: #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    html.dark .ov-copy-btn:hover {
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+    .ov-skeleton {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.2rem 0;
+    }
+    .ov-skeleton-bar {
+      height: 0.85rem;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: ovPulse 1.3s ease-in-out infinite;
+    }
+    html.dark .ov-skeleton-bar {
+      background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+      background-size: 200% 100%;
+    }
+    @keyframes ovPulse {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .ov-ai-stage {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: #059669;
+      font-weight: 500;
+    }
+    html.dark .ov-ai-stage {
+      color: #34d399;
+    }
+    .ov-ai-error {
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.625rem;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: #be123c;
+      font-size: 0.84rem;
+    }
+    html.dark .ov-ai-error {
+      background: rgba(136, 19, 55, 0.25);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+    .ov-words-section {
+      margin-top: 0.8rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #f1f5f9;
+    }
+    html.dark .ov-words-section {
+      border-top-color: #1e293b;
+    }
+    .ov-footer {
+      margin-top: 0.7rem;
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+    html.dark .ov-footer {
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
@@ -559,36 +917,61 @@
           <div id="alphabet-bar" class="flex flex-wrap gap-1"></div>
         </section>
 
-        <!-- Перевод длинных запросов через API -->
-        <section id="ai-translation-panel" class="hidden overflow-hidden rounded-2xl border border-emerald-200/70 dark:border-emerald-800/70 bg-white dark:bg-slate-900 shadow-sm" aria-labelledby="ai-translation-title">
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-50 dark:bg-emerald-950/60 px-4 py-3">
-            <div class="flex min-w-0 items-center gap-3">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white" aria-hidden="true">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <!-- Гибридный блок: выжимка из словаря и ИИ-перевод -->
+        <section id="overview-panel" class="hidden ov-panel" aria-labelledby="ov-title">
+          <div class="ov-header">
+            <div class="ov-title-group">
+              <span class="ov-badge-icon" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3zM19 15l1.1 2.9L23 19l-2.9 1.1L19 23l-1.1-2.9L15 19l2.9-1.1L19 15z"/>
                 </svg>
               </span>
               <div class="min-w-0">
-                <h2 id="ai-translation-title" class="text-sm font-bold text-slate-900 dark:text-slate-100">ИИ-обзор · Перевод</h2>
-                <p id="ai-translation-subtitle" class="text-xs text-slate-600 dark:text-slate-400">Перевод фраз и длинных слов с помощью API</p>
+                <h2 id="ov-title" class="ov-title">Быстрый обзор</h2>
+                <p id="ov-subtitle" class="ov-subtitle">Выжимка из словаря и нейроперевод</p>
               </div>
             </div>
-            <button id="btn-ai-translate" type="button" onclick="translateSearchQuery()"
-              class="shrink-0 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors">
-              Перевести
-            </button>
+            <div class="ov-actions">
+              <button id="btn-ov-dir" type="button" onclick="swapTranslationDirection()" class="hidden ov-dir-btn">
+                <span id="ov-dir-label">Русский → Лезгинский</span>
+                <span aria-hidden="true">⇄</span>
+              </button>
+              <button id="btn-ov-action" type="button" onclick="handleOverviewAction()" class="ov-btn-primary">
+                Перевести
+              </button>
+            </div>
           </div>
-          <div id="ai-translation-content" class="hidden space-y-3 p-4" aria-live="polite">
-            <div>
-              <p id="ai-source-label" class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Исходный текст</p>
-              <p id="ai-translation-source" class="text-sm text-slate-700 dark:text-slate-300"></p>
+
+          <div class="ov-body" aria-live="polite">
+            <div id="ov-dict-body" class="hidden"></div>
+
+            <div id="ov-ai-body" class="hidden">
+              <p id="ov-ai-source" class="ov-ai-source"></p>
+
+              <div id="ov-ai-skeleton" class="hidden">
+                <div class="ov-skeleton">
+                  <div class="ov-skeleton-bar" style="width: 72%;"></div>
+                  <div class="ov-skeleton-bar" style="width: 48%;"></div>
+                </div>
+                <p id="ov-ai-stage" class="ov-ai-stage"></p>
+              </div>
+
+              <div id="ov-ai-result-wrap" class="hidden ov-ai-result-row">
+                <p id="ov-ai-result" class="ov-ai-result"></p>
+                <button id="btn-ov-copy" type="button" onclick="copyAiTranslation()" class="ov-copy-btn">
+                  Копировать
+                </button>
+              </div>
+
+              <div id="ov-ai-error" class="hidden ov-ai-error"></div>
+
+              <div id="ov-ai-words-wrap" class="hidden ov-words-section">
+                <div id="ov-ai-words-label" class="ov-section-label">Слова из фразы в словаре</div>
+                <div id="ov-ai-words" class="ov-chips"></div>
+              </div>
+
+              <p id="ov-ai-footer" class="ov-footer"></p>
             </div>
-            <div id="ai-translation-result-wrap" class="hidden border-t border-slate-100 dark:border-slate-800 pt-3">
-              <p id="ai-result-label" class="mb-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Перевод</p>
-              <p id="ai-translation-result" class="text-base font-medium leading-relaxed text-slate-900 dark:text-slate-100"></p>
-            </div>
-            <p id="ai-translation-status" class="hidden text-sm text-slate-600 dark:text-slate-400"></p>
-            <p id="ai-translation-privacy" class="text-[11px] text-slate-400 dark:text-slate-500">Текст запроса будет отправлен в сервис перевода Hugging Face.</p>
           </div>
         </section>
 
@@ -776,6 +1159,26 @@
         aiError: "Не удалось получить перевод. Попробуйте ещё раз позже.",
         aiTimeout: "Перевод занимает слишком много времени. Попробуйте ещё раз.",
         aiNoResult: "Сервис не вернул перевод. Попробуйте ещё раз.",
+        ovDictTitle: "Быстрый обзор · Словарь",
+        ovDictSubtitle: "Краткая выжимка из словаря",
+        ovAiTitle: "ИИ-обзор · Перевод",
+        ovAiSubtitle: "Нейроперевод фраз и предложений",
+        ovDirRuLez: "Русский → Лезгинский",
+        ovDirLezRu: "Лезгинский → Русский",
+        ovSwapTitle: "Поменять направление перевода",
+        ovAskAi: "Перевести ИИ",
+        ovTranslate: "Перевести",
+        ovRetry: "Повторить",
+        ovTranslating: "Переводим…",
+        ovQueued: "В очереди на перевод…",
+        ovCopy: "Копировать",
+        ovCopied: "Перевод скопирован",
+        ovInLezgian: (q) => `«${q}» по-лезгински:`,
+        ovRelated: "Похожие статьи:",
+        ovWordsHeading: "Слова из фразы в словаре",
+        ovAiFooter: "Нейроперевод Lek Translator (Hugging Face) · нажмите на слово для полной статьи",
+        ovOffline: "Нет подключения к интернету — перевод нейросетью недоступен, но поиск по словарю работает офлайн.",
+        ovErrNetwork: "Не удалось подключиться к серверу перевода (hf.space). Возможно, его блокирует расширение браузера, антивирус или провайдер/VPN.",
         dataMissing: "Файл dictionary_data.js не найден. Запустите build_dictionary.py."
       },
       en: {
@@ -827,6 +1230,26 @@
         aiError: "Could not get a translation. Please try again later.",
         aiTimeout: "Translation is taking too long. Please try again.",
         aiNoResult: "The service returned no translation. Please try again.",
+        ovDictTitle: "Quick Overview · Dictionary",
+        ovDictSubtitle: "Concise summary from the dictionary",
+        ovAiTitle: "AI Overview · Translation",
+        ovAiSubtitle: "Neural translation for phrases and sentences",
+        ovDirRuLez: "Russian → Lezgian",
+        ovDirLezRu: "Lezgian → Russian",
+        ovSwapTitle: "Swap translation direction",
+        ovAskAi: "Translate with AI",
+        ovTranslate: "Translate",
+        ovRetry: "Retry",
+        ovTranslating: "Translating…",
+        ovQueued: "Queued for translation…",
+        ovCopy: "Copy",
+        ovCopied: "Translation copied",
+        ovInLezgian: (q) => `“${q}” in Lezgian:`,
+        ovRelated: "Related entries:",
+        ovWordsHeading: "Words in dictionary",
+        ovAiFooter: "Neural translation by Lek Translator (Hugging Face) · click any word for full entry",
+        ovOffline: "You are offline — neural translation is unavailable, while dictionary search works offline.",
+        ovErrNetwork: "Could not connect to the translation server (hf.space). A browser extension, antivirus, or network/VPN may be blocking it.",
         dataMissing: "dictionary_data.js not found. Please run build_dictionary.py."
       }
     };
@@ -853,7 +1276,16 @@
       wordMap: new Map(),
       filtered: [],
       letterCounts: {},
-      translation: { query: "", result: "", status: "idle" },
+      translation: {
+        query: "",
+        dir: "ru-lez",
+        dirLocked: false,
+        result: "",
+        status: "idle",
+        error: "",
+        stage: "",
+        forceAi: false
+      },
       refStack: [],
       savedScrollY: 0,
       isLoadingMore: false,
@@ -861,70 +1293,461 @@
     };
 
     let searchTimer = null;
+    let autoTranslateTimer = null;
     let translationController = null;
     let translationRequestId = 0;
 
-    const TRANSLATION_API = "https://leks-forever-lez-rus-2.hf.space/gradio_api/call/translate";
+    const GRADIO_API_BASE = "https://leks-forever-lez-rus-2.hf.space/gradio_api";
+    const translationCache = new Map();
 
-    function shouldOfferTranslation(query) {
+    const RU_COMMON_WORDS = new Set([
+      "я", "ты", "он", "она", "оно", "мы", "вы", "они", "это", "эта", "этот", "эти",
+      "как", "что", "где", "куда", "откуда", "когда", "почему", "зачем", "кто", "чей",
+      "привет", "здравствуйте", "спасибо", "пожалуйста", "домой", "дома", "пошел",
+      "пошёл", "пошла", "пошли", "иду", "идти", "хочу", "могу", "надо", "нужно",
+      "очень", "дела", "хорошо", "плохо", "сегодня", "завтра", "вчера", "сейчас",
+      "меня", "тебя", "его", "её", "нас", "вас", "их", "мне", "тебе", "ему", "ей",
+      "нам", "вам", "им", "не", "нет", "да", "на", "по", "из", "для", "от", "до",
+      "но", "или", "если", "был", "была", "были", "будет", "быть", "есть", "тут", "здесь"
+    ]);
+
+    const LEZ_COMMON_WORDS = new Set([
+      "зун", "вун", "ам", "чун", "куьн", "абур", "заз", "ваз", "адаз", "чаз", "квез",
+      "за", "ва", "ада", "чун", "ава", "авач", "туш", "хьана", "фена", "атана", "гьикӀ",
+      "вуч", "вучиз", "гьинай", "гьина", "гзаф", "тӀимил", "салам", "кӀвал", "кӀвализ",
+      "кӀвале", "вири", "мад", "бес", "лагьана", "лугьузва", "авуна", "жеда", "физва",
+      "къвезва", "хьуй", "яшамиш", "рикӀ", "чил", "гаф", "дуст", "буба", "диде", "гада", "руш"
+    ]);
+
+    const LEZ_INFLECTION_SUFFIXES = [
+      "вилелди", "виляй", "даказ", "дилай", "дивай", "дикай", "дихъ", "диз", "дин",
+      "дай", "дал", "вай", "кай", "лай", "зава", "зва", "дач", "из", "уз", "ин",
+      "ун", "да", "ди", "ар", "ер", "яр", "на", "ай", "ур", "а", "и", "у"
+    ];
+
+    function isMultiWordOrLong(query) {
       const text = query.trim();
       return text.split(/\s+/).filter(Boolean).length > 1 || Array.from(text).length >= 20;
     }
 
-    function syncTranslationPanel() {
-      const query = document.getElementById("dict-search").value.trim();
-      const panel = document.getElementById("ai-translation-panel");
-      const content = document.getElementById("ai-translation-content");
-      if (!panel || !content) return;
+    function shouldUseAiMode(query, matchCount) {
+      const text = query.trim();
+      if (!text) return false;
+      if (state.translation.forceAi && state.translation.query === text) return true;
+      if (isMultiWordOrLong(text)) return true;
+      if (matchCount === 0 && Array.from(text).length >= 2) return true;
+      return false;
+    }
 
-      const eligible = shouldOfferTranslation(query);
-      panel.classList.toggle("hidden", !eligible);
+    function detectTranslationDirection(rawText) {
+      const norm = normalizeQuery(rawText);
+      let lezScore = 0;
+      let ruScore = 0;
 
-      if (query !== state.translation.query && state.translation.status !== "idle") {
-        translationRequestId++;
-        if (translationController) translationController.abort();
+      const digraphMatches = norm.match(/(кӀ|пӀ|тӀ|цӀ|чӀ|гъ|гь|къ|кь|уь|хъ|хь|Ӏ)/g);
+      if (digraphMatches) lezScore += digraphMatches.length * 4;
+
+      const ruOnlyMatches = norm.match(/[ыщъё]/g);
+      if (ruOnlyMatches) ruScore += ruOnlyMatches.length * 3;
+
+      const tokens = norm.split(/[^а-яёӀ]+/).filter(Boolean);
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i];
+        if (tok === "я") {
+          if (i === 0 || ruScore > lezScore) ruScore += 2;
+          else lezScore += 1;
+          continue;
+        }
+        if (LEZ_COMMON_WORDS.has(tok)) {
+          lezScore += 3;
+        } else if (RU_COMMON_WORDS.has(tok)) {
+          ruScore += 3;
+        } else if (tok.length >= 3 && state.wordMap.has(tok)) {
+          lezScore += 2;
+        }
+      }
+      return lezScore > ruScore ? "lez-ru" : "ru-lez";
+    }
+
+    function isLikelyLezgianGloss(str) {
+      const trimmed = (str || "").trim();
+      if (!trimmed || /[();:!?]/.test(trimmed)) return false;
+      if (/[ыщё]/.test(trimmed.toLowerCase())) return false;
+      const parts = trimmed.split(",").map(p => normalizeQuery(p.replace(/\s+(I|II|III|IV|V)$/i, "")).trim()).filter(Boolean);
+      if (parts.length === 0 || parts.some(p => p.includes(" "))) return false;
+      const hasDigraph = parts.some(p => /(кӀ|пӀ|тӀ|цӀ|чӀ|гъ|гь|къ|кь|уь|хъ|хь|Ӏ)/.test(p));
+      if (hasDigraph) return true;
+      if (parts.length >= 2 && parts.every(p => state.wordMap.has(p))) return true;
+      return false;
+    }
+
+    function cleanGlossString(raw) {
+      let s = (raw || "").split("♦")[0];
+      s = s.replace(/<см\.\s*тж\.>[\s\S]*$/i, "").replace(/<also\.?>[\s\S]*$/i, "");
+      s = s.replace(/<([^>]+)>/g, "$1");
+      s = s.replace(/\{([^}]+)\}/g, "$1");
+      s = s.replace(/\s+/g, " ").replace(/[.;,\s]+$/g, "").trim();
+      return s;
+    }
+
+    function extractShortGloss(entry, maxLen = 140) {
+      if (!entry) return "";
+      const rawList = (state.uiLang === "en" && entry.de && entry.de.length > 0) ? entry.de : entry.d;
+      if (!rawList || rawList.length === 0) return "";
+      const nonSyn = rawList.filter(s => !isLikelyLezgianGloss(s));
+      const pool = nonSyn.length > 0 ? nonSyn : rawList;
+
+      const seen = new Set();
+      const cleaned = [];
+      for (const item of pool) {
+        const rawTrim = (item || "").trim();
+        if (cleaned.length >= 2 && (/^\d+[\.\)]/.test(rawTrim) || rawTrim.length > 120)) break;
+        const c = cleanGlossString(rawTrim);
+        if (!c) continue;
+        const key = c.toLowerCase();
+        if (seen.has(key)) continue;
+        if (cleaned.some(prev => prev.toLowerCase().includes(key))) continue;
+        seen.add(key);
+        cleaned.push(c);
+        if (cleaned.length >= 3) break;
+      }
+      if (cleaned.length === 0) return "";
+
+      let joined = cleaned.join("; ");
+      if (joined.length > maxLen) {
+        joined = joined.slice(0, maxLen).replace(/[\s,;:.]+[^\s,;:.]*$/, "").trim() + "…";
+      }
+      return joined;
+    }
+
+    function lookupLezgianToken(rawToken) {
+      const tok = normalizeQuery(rawToken).replace(/^[^а-яёӀ]+|[^а-яёӀ]+$/g, "");
+      if (!tok || (tok.length < 2 && tok !== "а")) return null;
+      const direct = state.wordMap.get(tok);
+      if (direct) return { token: tok, entry: direct, isRoot: false };
+
+      for (const suf of LEZ_INFLECTION_SUFFIXES) {
+        if (tok.length > suf.length + 2 && tok.endsWith(suf)) {
+          const stem = tok.slice(0, -suf.length);
+          const candidates = [stem, stem + "н", stem + "ун"];
+          for (const cand of candidates) {
+            const found = state.wordMap.get(cand);
+            if (found) return { token: tok, entry: found, isRoot: true };
+          }
+        }
+      }
+      return null;
+    }
+
+    function extractSentenceDictionaryChips(lezText, limit = 8) {
+      const rawTokens = (lezText || "").split(/[\s,.;:!?()«»"“”]+/).filter(Boolean);
+      const seenHeadwords = new Set();
+      const chips = [];
+      for (const rawTok of rawTokens) {
+        const hit = lookupLezgianToken(rawTok);
+        if (!hit || seenHeadwords.has(hit.entry.w)) continue;
+        seenHeadwords.add(hit.entry.w);
+        chips.push({
+          token: hit.token,
+          entry: hit.entry,
+          isRoot: hit.isRoot,
+          gloss: extractShortGloss(hit.entry, 55)
+        });
+        if (chips.length >= limit) break;
+      }
+      return chips;
+    }
+
+    function renderChipsHtml(chips, showTokenMapping = false) {
+      return chips.map(ch => {
+        const w = ch.entry.w;
+        const label = (showTokenMapping && ch.isRoot && ch.token !== w)
+          ? `${ch.token} → ${w}`
+          : w;
+        const gloss = ch.gloss ? `<span class="ov-chip-gloss">— ${escapeHtml(ch.gloss)}</span>` : "";
+        return `<button type="button" onclick="openReference(this.dataset.word)" data-word="${escapeHtml(w)}" class="ov-chip"><span class="ov-chip-word">${escapeHtml(label)}</span>${gloss}</button>`;
+      }).join("");
+    }
+
+    function cancelPendingTranslation() {
+      translationRequestId++;
+      if (translationController) {
+        translationController.abort();
         translationController = null;
-        state.translation = { query: "", result: "", status: "idle" };
+      }
+    }
+
+    function renderDictionarySummaryHtml(query, matches) {
+      const t = I18N[state.uiLang];
+      if (!matches || matches.length === 0) return "";
+      const q = normalizeQuery(query);
+      const qYo = q.replace(/ё/g, "е");
+      const top = matches[0];
+      const isExactLez = top.w === q || top.l === q ||
+        (state.mazaEnabled && (top.m.includes(q) || top._mazaNorm.includes(q.replace(/˚/g, ""))));
+      const defMatches = matches.filter(it =>
+        it._defsLower.some(d => d === q || d === qYo || d.split(/[,;]/).some(p => p.trim() === q || p.trim() === qYo))
+      );
+      const isLezMatch = isExactLez || (defMatches.length === 0 && (
+        top.w.startsWith(q) || top.l.startsWith(q) ||
+        (state.mazaEnabled && (top.m.some(m => m.startsWith(q)) || top._mazaNorm.some(m => m.startsWith(q.replace(/˚/g, "")))))
+      ));
+
+      if (isLezMatch) {
+        const gloss = extractShortGloss(top, 190);
+        const ipa = top.n ? `<span class="ov-dict-ipa ipa-text">${escapeHtml(top.n)}</span>` : "";
+        const gram = top.g ? `<span class="ov-dict-grammar">${escapeHtml(top.g)}</span>` : "";
+        let exHtml = "";
+        if (top.e && top.e.length > 0) {
+          const bestEx = top.e.reduce((best, cur) => {
+            const curLen = (cur[0] || "").length + (cur[1] || "").length;
+            const bestLen = (best[0] || "").length + (best[1] || "").length;
+            return curLen < bestLen ? cur : best;
+          }, top.e[0]);
+          const trl = state.uiLang === "en" ? (bestEx[2] || bestEx[1] || "") : (bestEx[1] || "");
+          exHtml = `<div class="ov-dict-example"><strong>${escapeHtml(bestEx[0] || "")}</strong>${trl ? ` — ${escapeHtml(trl)}` : ""}</div>`;
+        }
+        const related = [];
+        const seen = new Set([top.w]);
+        for (let i = 1; i < matches.length && related.length < 4; i++) {
+          const item = matches[i];
+          if (seen.has(item.w)) continue;
+          seen.add(item.w);
+          related.push({ token: item.w, entry: item, isRoot: false, gloss: extractShortGloss(item, 42) });
+        }
+        const relHtml = related.length > 0
+          ? `<div class="ov-words-section"><div class="ov-section-label">${escapeHtml(t.ovRelated)}</div><div class="ov-chips">${renderChipsHtml(related, false)}</div></div>`
+          : "";
+
+        return `
+          <div class="ov-dict-head">
+            <button type="button" onclick="openReference(this.dataset.word)" data-word="${escapeHtml(top.w)}" class="ov-dict-word hover:underline">${escapeHtml(top.w)}</button>
+            ${ipa}
+            ${gram}
+          </div>
+          ${gloss ? `<div class="ov-dict-gloss">${escapeHtml(gloss)}</div>` : ""}
+          ${exHtml}
+          ${relHtml}
+        `;
+      }
+
+      const chipPool = defMatches.length > 0 ? defMatches : matches;
+      const chips = [];
+      const seen = new Set();
+      for (let i = 0; i < chipPool.length && chips.length < 6; i++) {
+        const item = chipPool[i];
+        if (seen.has(item.w)) continue;
+        seen.add(item.w);
+        const isExactDef = item._defsLower.some(d => d === q || d === qYo);
+        const gloss = isExactDef ? (item.n || "") : extractShortGloss(item, 42);
+        chips.push({ token: item.w, entry: item, isRoot: false, gloss });
+      }
+      return `
+        <div class="ov-section-label">${escapeHtml(t.ovInLezgian(query))}</div>
+        <div class="ov-chips">${renderChipsHtml(chips, false)}</div>
+      `;
+    }
+
+    function syncOverviewPanel() {
+      const searchEl = document.getElementById("dict-search");
+      const panel = document.getElementById("overview-panel");
+      if (!searchEl || !panel) return;
+
+      const query = searchEl.value.trim();
+      if (!query) {
+        clearTimeout(autoTranslateTimer);
+        if (state.translation.status !== "idle" || state.translation.forceAi || state.translation.dirLocked) {
+          cancelPendingTranslation();
+          state.translation = { query: "", dir: "ru-lez", dirLocked: false, result: "", status: "idle", error: "", stage: "", forceAi: false };
+        }
+        panel.classList.add("hidden");
+        return;
+      }
+
+      if (query !== state.translation.query && (state.translation.status !== "idle" || state.translation.forceAi || state.translation.dirLocked)) {
+        cancelPendingTranslation();
+        state.translation = { query: "", dir: "ru-lez", dirLocked: false, result: "", status: "idle", error: "", stage: "", forceAi: false };
       }
 
       const t = I18N[state.uiLang];
-      document.getElementById("ai-translation-title").textContent = t.aiTitle;
-      document.getElementById("ai-translation-subtitle").textContent = t.aiTranslationSubtitle;
-      document.getElementById("btn-ai-translate").textContent =
-        state.translation.status === "loading" ? t.aiTranslating : t.aiTranslate;
-      document.getElementById("btn-ai-translate").disabled = state.translation.status === "loading";
-      document.getElementById("ai-source-label").textContent = t.aiSource;
-      document.getElementById("ai-result-label").textContent = t.aiResult;
-      document.getElementById("ai-translation-privacy").textContent = t.aiPrivacy;
-      document.getElementById("ai-translation-source").textContent =
-        state.translation.query || query;
-      document.getElementById("ai-translation-result").textContent = state.translation.result;
+      const useAi = shouldUseAiMode(query, state.filtered.length);
+      const titleEl = document.getElementById("ov-title");
+      const subEl = document.getElementById("ov-subtitle");
+      const dirBtn = document.getElementById("btn-ov-dir");
+      const dirLabel = document.getElementById("ov-dir-label");
+      const actionBtn = document.getElementById("btn-ov-action");
+      const dictBody = document.getElementById("ov-dict-body");
+      const aiBody = document.getElementById("ov-ai-body");
 
-      const resultWrap = document.getElementById("ai-translation-result-wrap");
-      const status = document.getElementById("ai-translation-status");
-      resultWrap.classList.toggle("hidden", state.translation.status !== "complete");
-      status.classList.toggle("hidden", state.translation.status !== "loading" && state.translation.status !== "error");
-      status.textContent = state.translation.status === "loading"
-        ? t.aiTranslating
-        : state.translation.status === "error"
-          ? state.translation.error === "timeout" ? t.aiTimeout
-            : state.translation.error === "empty" ? t.aiNoResult : t.aiError
-          : "";
-      content.classList.toggle("hidden", state.translation.status === "idle");
+      if (!useAi) {
+        if (state.filtered.length === 0) {
+          panel.classList.add("hidden");
+          return;
+        }
+        panel.classList.remove("hidden");
+        titleEl.textContent = t.ovDictTitle;
+        subEl.textContent = t.ovDictSubtitle;
+        dirBtn.classList.add("hidden");
+        actionBtn.className = "ov-btn-ghost";
+        actionBtn.disabled = false;
+        actionBtn.textContent = t.ovAskAi;
+        dictBody.innerHTML = renderDictionarySummaryHtml(query, state.filtered);
+        dictBody.classList.remove("hidden");
+        aiBody.classList.add("hidden");
+        return;
+      }
+
+      panel.classList.remove("hidden");
+      dictBody.classList.add("hidden");
+      aiBody.classList.remove("hidden");
+
+      const activeDir = (state.translation.dirLocked && state.translation.query === query)
+        ? state.translation.dir
+        : detectTranslationDirection(query);
+      if (state.translation.query !== query) {
+        state.translation.dir = activeDir;
+      }
+
+      titleEl.textContent = t.ovAiTitle;
+      subEl.textContent = t.ovAiSubtitle;
+      dirBtn.classList.remove("hidden");
+      dirBtn.title = t.ovSwapTitle;
+      dirLabel.textContent = activeDir === "lez-ru" ? t.ovDirLezRu : t.ovDirRuLez;
+
+      const isLoading = state.translation.status === "loading";
+      actionBtn.className = "ov-btn-primary";
+      actionBtn.disabled = isLoading;
+      actionBtn.textContent = isLoading
+        ? t.ovTranslating
+        : (state.translation.status === "error" ? t.ovRetry : t.ovTranslate);
+
+      document.getElementById("ov-ai-source").textContent = query;
+      document.getElementById("btn-ov-copy").textContent = t.ovCopy;
+      document.getElementById("ov-ai-words-label").textContent = t.ovWordsHeading;
+      document.getElementById("ov-ai-footer").textContent = t.ovAiFooter;
+
+      const skelEl = document.getElementById("ov-ai-skeleton");
+      const stageEl = document.getElementById("ov-ai-stage");
+      const resWrap = document.getElementById("ov-ai-result-wrap");
+      const resEl = document.getElementById("ov-ai-result");
+      const errEl = document.getElementById("ov-ai-error");
+
+      skelEl.classList.toggle("hidden", !isLoading);
+      stageEl.textContent = state.translation.stage === "queued" ? t.ovQueued : t.ovTranslating;
+
+      const isComplete = state.translation.status === "complete" && state.translation.query === query;
+      resWrap.classList.toggle("hidden", !isComplete);
+      resEl.textContent = isComplete ? state.translation.result : "";
+
+      const isError = state.translation.status === "error" && state.translation.query === query;
+      errEl.classList.toggle("hidden", !isError);
+      if (isError) {
+        let msg = state.translation.error === "offline" ? t.ovOffline
+          : state.translation.error === "network" ? t.ovErrNetwork
+            : state.translation.error === "timeout" ? t.aiTimeout
+              : state.translation.error === "empty" ? t.aiNoResult : t.aiError;
+        if (state.translation.errorDetail && state.translation.error !== "offline") {
+          msg += ` (${state.translation.errorDetail})`;
+        }
+        errEl.textContent = msg;
+      }
+
+      const wordsWrap = document.getElementById("ov-ai-words-wrap");
+      const wordsEl = document.getElementById("ov-ai-words");
+      const lezSource = activeDir === "lez-ru" ? query : (isComplete ? state.translation.result : "");
+      const chips = lezSource ? extractSentenceDictionaryChips(lezSource, 8) : [];
+      if (chips.length > 0) {
+        wordsEl.innerHTML = renderChipsHtml(chips, true);
+        wordsWrap.classList.remove("hidden");
+      } else {
+        wordsEl.innerHTML = "";
+        wordsWrap.classList.add("hidden");
+      }
     }
 
-    function readGradioTranslation(stream) {
-      for (const block of stream.split(/\r?\n\r?\n/)) {
+    function handleOverviewAction() {
+      const searchEl = document.getElementById("dict-search");
+      const query = searchEl ? searchEl.value.trim() : "";
+      if (!query) return;
+      if (!shouldUseAiMode(query, state.filtered.length)) {
+        state.translation.forceAi = true;
+        state.translation.query = query;
+        syncOverviewPanel();
+        void translateSearchQuery(false);
+      } else {
+        void translateSearchQuery(state.translation.status === "error" || state.translation.status === "complete");
+      }
+    }
+
+    function swapTranslationDirection() {
+      const searchEl = document.getElementById("dict-search");
+      const query = searchEl ? searchEl.value.trim() : "";
+      if (!query) return;
+      const curDir = (state.translation.dirLocked && state.translation.query === query)
+        ? state.translation.dir
+        : detectTranslationDirection(query);
+      const nextDir = curDir === "ru-lez" ? "lez-ru" : "ru-lez";
+      cancelPendingTranslation();
+      state.translation = {
+        query,
+        dir: nextDir,
+        dirLocked: true,
+        result: "",
+        status: "idle",
+        error: "",
+        stage: "",
+        forceAi: true
+      };
+      syncOverviewPanel();
+      void translateSearchQuery(false);
+    }
+
+    async function copyAiTranslation() {
+      const text = state.translation.result || "";
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        showToast(I18N[state.uiLang].ovCopied);
+      } catch (e) {}
+    }
+
+    async function callGradioDirectTranslate(text, signal) {
+      const startRes = await fetch(`${GRADIO_API_BASE}/call/translate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: [text, null, null] }),
+        signal
+      });
+      if (!startRes.ok) throw new Error(`http_${startRes.status}`);
+      const payload = await startRes.json();
+      const eventId = payload && payload.event_id;
+      if (typeof eventId !== "string" || !eventId) throw new Error("gradio_error:no_event_id");
+
+      const res = await fetch(`${GRADIO_API_BASE}/call/translate/${encodeURIComponent(eventId)}`, {
+        signal
+      });
+      if (!res.ok) throw new Error(`http_${res.status}`);
+      const streamText = await res.text();
+      for (const block of streamText.split(/\r?\n\r?\n/)) {
         const lines = block.split(/\r?\n/);
-        const event = lines.find(line => line.startsWith("event:"))?.slice(6).trim();
-        const data = lines.filter(line => line.startsWith("data:"))
-          .map(line => line.slice(5).trim())
-          .join("\n");
-        if (event === "error") throw new Error("translation_failed");
-        if (event === "complete") {
-          const output = JSON.parse(data);
-          if (Array.isArray(output) && typeof output[0] === "string" && output[0].trim()) {
-            return output[0].trim();
+        const ev = lines.find(l => l.startsWith("event:"))?.slice(6).trim();
+        const data = lines.filter(l => l.startsWith("data:")).map(l => l.slice(5).trim()).join("\n");
+        if (ev === "error") throw new Error("gradio_error");
+        if (ev === "complete") {
+          const out = JSON.parse(data);
+          if (Array.isArray(out) && typeof out[0] === "string" && out[0].trim()) {
+            return out[0].trim();
           }
           throw new Error("translation_empty");
         }
@@ -932,50 +1755,244 @@
       throw new Error("translation_empty");
     }
 
-    async function translateSearchQuery() {
-      const query = document.getElementById("dict-search").value.trim();
-      if (!shouldOfferTranslation(query) || state.translation.status === "loading") return;
+    async function callGradioTranslate(text, dir, signal, onStage) {
+      const sessionHash = Math.random().toString(36).slice(2, 13);
+      if (dir === "lez-ru") {
+        const setLangRes = await fetch(`${GRADIO_API_BASE}/run/predict`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: [], event_data: null, fn_index: 2, session_hash: sessionHash }),
+          signal
+        });
+        if (!setLangRes.ok) throw new Error(`http_${setLangRes.status}`);
+      }
 
-      if (translationController) translationController.abort();
+      const joinRes = await fetch(`${GRADIO_API_BASE}/queue/join`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          data: [text, null, null],
+          event_data: null,
+          fn_index: 0,
+          session_hash: sessionHash
+        }),
+        signal
+      });
+      if (!joinRes.ok) throw new Error(`http_${joinRes.status}`);
+
+      const dataRes = await fetch(`${GRADIO_API_BASE}/queue/data?session_hash=${encodeURIComponent(sessionHash)}`, {
+        signal
+      });
+      if (!dataRes.ok) throw new Error(`http_${dataRes.status}`);
+
+      const processLine = (line) => {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith("data:")) return null;
+        let obj;
+        try {
+          obj = JSON.parse(trimmed.slice(5).trim());
+        } catch (e) {
+          return null;
+        }
+        if (obj.msg === "estimation") {
+          onStage("queued");
+        } else if (obj.msg === "process_starts") {
+          onStage("translating");
+        } else if (obj.msg === "unexpected_error") {
+          throw new Error(`gradio_error:${obj.message || "unexpected"}`);
+        } else if (obj.msg === "process_completed") {
+          if (!obj.success) {
+            const detail = obj.output && obj.output.error ? `:${obj.output.error}` : "";
+            throw new Error(`gradio_error${detail}`);
+          }
+          const out = obj.output && Array.isArray(obj.output.data) ? obj.output.data[0] : "";
+          if (typeof out === "string" && out.trim()) {
+            return { done: true, value: out.trim() };
+          }
+          throw new Error("translation_empty");
+        } else if (obj.msg === "close_stream") {
+          throw new Error("translation_empty");
+        }
+        return null;
+      };
+
+      if (dataRes.body && typeof dataRes.body.getReader === "function") {
+        const reader = dataRes.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() || "";
+            for (const line of lines) {
+              const res = processLine(line);
+              if (res && res.done) {
+                reader.cancel().catch(() => {});
+                return res.value;
+              }
+            }
+          }
+          if (buffer) {
+            const res = processLine(buffer);
+            if (res && res.done) return res.value;
+          }
+        } finally {
+          reader.cancel().catch(() => {});
+        }
+      } else {
+        const fullText = await dataRes.text();
+        for (const line of fullText.split(/\r?\n/)) {
+          const res = processLine(line);
+          if (res && res.done) return res.value;
+        }
+      }
+      throw new Error("translation_empty");
+    }
+
+    async function translateViaGradioWithFallback(text, dir, signal, onStage) {
+      try {
+        return await callGradioTranslate(text, dir, signal, onStage);
+      } catch (firstErr) {
+        if (firstErr && firstErr.name === "AbortError") throw firstErr;
+        if (dir === "ru-lez") {
+          try {
+            return await callGradioDirectTranslate(text, signal);
+          } catch (directErr) {
+            if (directErr && directErr.name === "AbortError") throw directErr;
+          }
+        }
+        await new Promise((resolve, reject) => {
+          const timer = setTimeout(resolve, 700);
+          if (signal) {
+            signal.addEventListener("abort", () => {
+              clearTimeout(timer);
+              reject(new DOMException("Aborted", "AbortError"));
+            }, { once: true });
+          }
+        });
+        return await callGradioTranslate(text, dir, signal, onStage);
+      }
+    }
+
+    async function translateSearchQuery(forceRefresh = false) {
+      const searchEl = document.getElementById("dict-search");
+      const query = searchEl ? searchEl.value.trim() : "";
+      if (!query || !shouldUseAiMode(query, state.filtered.length)) return;
+
+      const dir = (state.translation.dirLocked && state.translation.query === query)
+        ? state.translation.dir
+        : detectTranslationDirection(query);
+
+      const cacheKey = `${dir}:${query}`;
+      if (!forceRefresh && translationCache.has(cacheKey)) {
+        cancelPendingTranslation();
+        state.translation = {
+          query,
+          dir,
+          dirLocked: state.translation.dirLocked && state.translation.query === query,
+          result: translationCache.get(cacheKey),
+          status: "complete",
+          error: "",
+          stage: "",
+          forceAi: state.translation.forceAi
+        };
+        syncOverviewPanel();
+        return;
+      }
+
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        cancelPendingTranslation();
+        state.translation = {
+          query,
+          dir,
+          dirLocked: state.translation.dirLocked && state.translation.query === query,
+          result: "",
+          status: "error",
+          error: "offline",
+          stage: "",
+          forceAi: state.translation.forceAi
+        };
+        syncOverviewPanel();
+        return;
+      }
+
+      if (state.translation.status === "loading" && state.translation.query === query && state.translation.dir === dir) {
+        return;
+      }
+
+      cancelPendingTranslation();
       const controller = new AbortController();
       translationController = controller;
       const requestId = ++translationRequestId;
-      const timeout = setTimeout(() => controller.abort(), 90000);
-      state.translation = { query, result: "", status: "loading" };
-      syncTranslationPanel();
+      const timeout = setTimeout(() => controller.abort(), 60000);
+
+      state.translation = {
+        query,
+        dir,
+        dirLocked: state.translation.dirLocked && state.translation.query === query,
+        result: "",
+        status: "loading",
+        error: "",
+        stage: "translating",
+        forceAi: state.translation.forceAi
+      };
+      syncOverviewPanel();
 
       try {
-        const startResponse = await fetch(TRANSLATION_API, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ data: [query] }),
-          signal: controller.signal
+        const result = await translateViaGradioWithFallback(query, dir, controller.signal, (stage) => {
+          if (requestId !== translationRequestId) return;
+          if (state.translation.stage !== stage) {
+            state.translation.stage = stage;
+            const stageEl = document.getElementById("ov-ai-stage");
+            if (stageEl) {
+              const t = I18N[state.uiLang];
+              stageEl.textContent = stage === "queued" ? t.ovQueued : t.ovTranslating;
+            }
+          }
         });
-        if (!startResponse.ok) throw new Error("translation_failed");
-        const { event_id: eventId } = await startResponse.json();
-        if (typeof eventId !== "string" || !eventId) throw new Error("translation_failed");
-
-        const resultResponse = await fetch(`${TRANSLATION_API}/${encodeURIComponent(eventId)}`, {
-          signal: controller.signal
-        });
-        if (!resultResponse.ok) throw new Error("translation_failed");
-        const result = readGradioTranslation(await resultResponse.text());
         if (requestId !== translationRequestId) return;
-        state.translation = { query, result, status: "complete" };
+        translationCache.set(cacheKey, result);
+        state.translation = {
+          ...state.translation,
+          query,
+          dir,
+          result,
+          status: "complete",
+          error: "",
+          errorDetail: "",
+          stage: ""
+        };
       } catch (error) {
         if (requestId !== translationRequestId) return;
+        console.warn("[AI Translate]", error);
+        const msg = error && error.message ? String(error.message) : "";
+        const isNetwork = error && error.name === "TypeError";
+        const isTimeout = error && error.name === "AbortError";
+        const isEmpty = msg === "translation_empty";
+        let errorDetail = "";
+        if (msg.startsWith("http_")) {
+          errorDetail = `HTTP ${msg.slice(5)}`;
+        } else if (msg.startsWith("gradio_error")) {
+          errorDetail = msg.includes(":") ? `Gradio: ${msg.split(":").slice(1).join(":")}` : "Gradio";
+        }
         state.translation = {
+          ...state.translation,
           query,
+          dir,
           result: "",
           status: "error",
-          error: error.name === "AbortError" ? "timeout" :
-            error.message === "translation_empty" ? "empty" : "failed"
+          error: isTimeout ? "timeout" : isNetwork ? "network" : isEmpty ? "empty" : "failed",
+          errorDetail,
+          stage: ""
         };
       } finally {
         clearTimeout(timeout);
         if (requestId === translationRequestId) {
           translationController = null;
-          syncTranslationPanel();
+          syncOverviewPanel();
         }
       }
     }
@@ -1193,7 +2210,7 @@
     }
 
     function renderResults() {
-      syncTranslationPanel();
+      syncOverviewPanel();
       const t = I18N[state.uiLang];
       const totalEntries = state.entries.length;
       const totalMatched = state.filtered.length;
@@ -1208,7 +2225,7 @@
 
       if (totalMatched === 0) {
         listEl.innerHTML = "";
-        emptyEl.classList.remove("hidden");
+        emptyEl.classList.toggle("hidden", shouldUseAiMode(state.query.trim(), 0));
         loadMoreWrap.classList.add("hidden");
         return;
       }
@@ -1521,7 +2538,7 @@
       syncKeyboardUI();
       syncMazaFeatureUI();
       syncEnFeatureUI();
-      syncTranslationPanel();
+      syncOverviewPanel();
       const installSpan = document.getElementById("ui-install-app");
       if (installSpan) installSpan.textContent = t.installApp;
 
@@ -2064,19 +3081,45 @@
 
       const searchEl = document.getElementById("dict-search");
       searchEl.addEventListener("input", () => {
-        state.query = searchEl.value;
-        syncTranslationPanel();
+        const nextQuery = searchEl.value;
+        const trimmed = nextQuery.trim();
+        state.query = nextQuery;
+        clearTimeout(autoTranslateTimer);
+        if (trimmed !== state.translation.query && (state.translation.status !== "idle" || state.translation.forceAi || state.translation.dirLocked)) {
+          cancelPendingTranslation();
+          state.translation = {
+            query: "",
+            dir: "ru-lez",
+            dirLocked: false,
+            result: "",
+            status: "idle",
+            error: "",
+            stage: "",
+            forceAi: false
+          };
+        }
+        syncOverviewPanel();
         clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => applyFilters(true), 120);
+        searchTimer = setTimeout(() => {
+          applyFilters(true);
+          const q = searchEl.value.trim();
+          if (shouldUseAiMode(q, state.filtered.length)) {
+            autoTranslateTimer = setTimeout(() => {
+              void translateSearchQuery(false);
+            }, 650);
+          }
+        }, 120);
       });
       searchEl.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
           e.preventDefault();
           clearTimeout(searchTimer);
+          clearTimeout(autoTranslateTimer);
           state.query = searchEl.value;
           applyFilters(true);
-          if (shouldOfferTranslation(searchEl.value)) {
-            void translateSearchQuery();
+          const q = searchEl.value.trim();
+          if (shouldUseAiMode(q, state.filtered.length)) {
+            void translateSearchQuery(false);
           }
           searchEl.blur();
         }
