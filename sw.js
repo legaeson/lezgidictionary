@@ -1,4 +1,4 @@
-const CACHE_NAME = "lezgi-dict-v21";
+const CACHE_NAME = "lezgi-dict-v23";
 
 const CORE_ASSETS = [
   "./",

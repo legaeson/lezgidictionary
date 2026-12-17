@@ -435,86 +435,6 @@
       border-color: rgba(16, 185, 129, 0.28);
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
-    .ov-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.75rem 1rem;
-      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
-      border-bottom: 1px solid rgba(16, 185, 129, 0.16);
-    }
-    html.dark .ov-header {
-      background: linear-gradient(135deg, rgba(6, 78, 59, 0.42) 0%, rgba(15, 23, 42, 0.92) 100%);
-      border-bottom-color: rgba(16, 185, 129, 0.18);
-    }
-    .ov-title-group {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-    .ov-badge-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 2rem;
-      height: 2rem;
-      flex-shrink: 0;
-      border-radius: 0.625rem;
-      background: #059669;
-      color: #ffffff;
-    }
-    .ov-title {
-      font-size: 0.875rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #0f172a;
-    }
-    html.dark .ov-title {
-      color: #f8fafc;
-    }
-    .ov-subtitle {
-      font-size: 0.75rem;
-      line-height: 1.3;
-      color: #475569;
-    }
-    html.dark .ov-subtitle {
-      color: #94a3b8;
-    }
-    .ov-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .ov-dir-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 0.5rem;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #1e293b;
-      font-size: 0.75rem;
-      font-weight: 600;
-      transition: border-color 150ms ease, background-color 150ms ease;
-    }
-    .ov-dir-btn:hover {
-      border-color: #10b981;
-      background: #f8fafc;
-    }
-    html.dark .ov-dir-btn {
-      background: #1e293b;
-      border-color: #334155;
-      color: #e2e8f0;
-    }
-    html.dark .ov-dir-btn:hover {
-      border-color: #10b981;
-      background: #0f172a;
-    }
     .ov-btn-primary {
       display: inline-flex;
       align-items: center;
@@ -529,31 +449,6 @@
     }
     .ov-btn-primary:hover:not(:disabled) {
       background: #047857;
-    }
-    .ov-btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.35rem 0.7rem;
-      border-radius: 0.5rem;
-      border: 1px solid rgba(5, 150, 105, 0.35);
-      background: rgba(255, 255, 255, 0.85);
-      color: #047857;
-      font-size: 0.75rem;
-      font-weight: 600;
-      transition: background-color 150ms ease, border-color 150ms ease;
-    }
-    .ov-btn-ghost:hover:not(:disabled) {
-      background: #ffffff;
-      border-color: #059669;
-    }
-    html.dark .ov-btn-ghost {
-      background: rgba(6, 78, 59, 0.4);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
-    }
-    html.dark .ov-btn-ghost:hover:not(:disabled) {
-      background: rgba(6, 78, 59, 0.75);
     }
     .ov-body {
       padding: 0.95rem 1rem 1rem;
@@ -669,14 +564,6 @@
     html.dark .ov-chip-gloss {
       color: #94a3b8;
     }
-    .ov-ai-source {
-      font-size: 0.84rem;
-      color: #64748b;
-      margin-bottom: 0.55rem;
-    }
-    html.dark .ov-ai-source {
-      color: #94a3b8;
-    }
     .ov-ai-result-row {
       display: flex;
       align-items: flex-start;
@@ -758,6 +645,13 @@
       color: #be123c;
       font-size: 0.84rem;
     }
+    .ov-ai-error:not(.hidden) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
     html.dark .ov-ai-error {
       background: rgba(136, 19, 55, 0.25);
       border-color: rgba(244, 63, 94, 0.35);
@@ -770,14 +664,6 @@
     }
     html.dark .ov-words-section {
       border-top-color: #1e293b;
-    }
-    .ov-footer {
-      margin-top: 0.7rem;
-      font-size: 0.7rem;
-      color: #64748b;
-    }
-    html.dark .ov-footer {
-      color: #94a3b8;
     }
   </style>
 </head>
@@ -917,37 +803,12 @@
           <div id="alphabet-bar" class="flex flex-wrap gap-1"></div>
         </section>
 
-        <!-- Гибридный блок: выжимка из словаря и ИИ-перевод -->
-        <section id="overview-panel" class="hidden ov-panel" aria-labelledby="ov-title">
-          <div class="ov-header">
-            <div class="ov-title-group">
-              <span class="ov-badge-icon" aria-hidden="true">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3zM19 15l1.1 2.9L23 19l-2.9 1.1L19 23l-1.1-2.9L15 19l2.9-1.1L19 15z"/>
-                </svg>
-              </span>
-              <div class="min-w-0">
-                <h2 id="ov-title" class="ov-title">Быстрый обзор</h2>
-                <p id="ov-subtitle" class="ov-subtitle">Выжимка из словаря и нейроперевод</p>
-              </div>
-            </div>
-            <div class="ov-actions">
-              <button id="btn-ov-dir" type="button" onclick="swapTranslationDirection()" class="hidden ov-dir-btn">
-                <span id="ov-dir-label">Русский → Лезгинский</span>
-                <span aria-hidden="true">⇄</span>
-              </button>
-              <button id="btn-ov-action" type="button" onclick="handleOverviewAction()" class="ov-btn-primary">
-                Перевести
-              </button>
-            </div>
-          </div>
-
+        <!-- Гибридный блок: выжимка из словаря и перевод -->
+        <section id="overview-panel" class="hidden ov-panel" aria-label="Обзор">
           <div class="ov-body" aria-live="polite">
             <div id="ov-dict-body" class="hidden"></div>
 
             <div id="ov-ai-body" class="hidden">
-              <p id="ov-ai-source" class="ov-ai-source"></p>
-
               <div id="ov-ai-skeleton" class="hidden">
                 <div class="ov-skeleton">
                   <div class="ov-skeleton-bar" style="width: 72%;"></div>
@@ -963,14 +824,17 @@
                 </button>
               </div>
 
-              <div id="ov-ai-error" class="hidden ov-ai-error"></div>
+              <div id="ov-ai-error" class="hidden ov-ai-error">
+                <span id="ov-ai-error-text"></span>
+                <button id="btn-ov-retry" type="button" onclick="translateSearchQuery(true)" class="ov-btn-primary">
+                  Повторить
+                </button>
+              </div>
 
               <div id="ov-ai-words-wrap" class="hidden ov-words-section">
                 <div id="ov-ai-words-label" class="ov-section-label">Слова из фразы в словаре</div>
                 <div id="ov-ai-words" class="ov-chips"></div>
               </div>
-
-              <p id="ov-ai-footer" class="ov-footer"></p>
             </div>
           </div>
         </section>
@@ -1159,15 +1023,9 @@
         aiError: "Не удалось получить перевод. Попробуйте ещё раз позже.",
         aiTimeout: "Перевод занимает слишком много времени. Попробуйте ещё раз.",
         aiNoResult: "Сервис не вернул перевод. Попробуйте ещё раз.",
-        ovDictTitle: "Быстрый обзор · Словарь",
-        ovDictSubtitle: "Краткая выжимка из словаря",
-        ovAiTitle: "ИИ-обзор · Перевод",
-        ovAiSubtitle: "Нейроперевод фраз и предложений",
-        ovDirRuLez: "Русский → Лезгинский",
-        ovDirLezRu: "Лезгинский → Русский",
-        ovSwapTitle: "Поменять направление перевода",
+        ovDictTitle: "Быстрый обзор",
+        ovAiTitle: "ИИ-обзор",
         ovAskAi: "Перевести ИИ",
-        ovTranslate: "Перевести",
         ovRetry: "Повторить",
         ovTranslating: "Переводим…",
         ovQueued: "В очереди на перевод…",
@@ -1176,7 +1034,6 @@
         ovInLezgian: (q) => `«${q}» по-лезгински:`,
         ovRelated: "Похожие статьи:",
         ovWordsHeading: "Слова из фразы в словаре",
-        ovAiFooter: "Нейроперевод Lek Translator (Hugging Face) · нажмите на слово для полной статьи",
         ovOffline: "Нет подключения к интернету — перевод нейросетью недоступен, но поиск по словарю работает офлайн.",
         ovErrNetwork: "Не удалось подключиться к серверу перевода (hf.space). Возможно, его блокирует расширение браузера, антивирус или провайдер/VPN.",
         dataMissing: "Файл dictionary_data.js не найден. Запустите build_dictionary.py."
@@ -1230,15 +1087,9 @@
         aiError: "Could not get a translation. Please try again later.",
         aiTimeout: "Translation is taking too long. Please try again.",
         aiNoResult: "The service returned no translation. Please try again.",
-        ovDictTitle: "Quick Overview · Dictionary",
-        ovDictSubtitle: "Concise summary from the dictionary",
-        ovAiTitle: "AI Overview · Translation",
-        ovAiSubtitle: "Neural translation for phrases and sentences",
-        ovDirRuLez: "Russian → Lezgian",
-        ovDirLezRu: "Lezgian → Russian",
-        ovSwapTitle: "Swap translation direction",
+        ovDictTitle: "Quick Overview",
+        ovAiTitle: "AI Overview",
         ovAskAi: "Translate with AI",
-        ovTranslate: "Translate",
         ovRetry: "Retry",
         ovTranslating: "Translating…",
         ovQueued: "Queued for translation…",
@@ -1247,7 +1098,6 @@
         ovInLezgian: (q) => `“${q}” in Lezgian:`,
         ovRelated: "Related entries:",
         ovWordsHeading: "Words in dictionary",
-        ovAiFooter: "Neural translation by Lek Translator (Hugging Face) · click any word for full entry",
         ovOffline: "You are offline — neural translation is unavailable, while dictionary search works offline.",
         ovErrNetwork: "Could not connect to the translation server (hf.space). A browser extension, antivirus, or network/VPN may be blocking it.",
         dataMissing: "dictionary_data.js not found. Please run build_dictionary.py."
@@ -1279,10 +1129,10 @@
       translation: {
         query: "",
         dir: "ru-lez",
-        dirLocked: false,
         result: "",
         status: "idle",
         error: "",
+        errorDetail: "",
         stage: "",
         forceAi: false
       },
@@ -1347,7 +1197,7 @@
       const digraphMatches = norm.match(/(кӀ|пӀ|тӀ|цӀ|чӀ|гъ|гь|къ|кь|уь|хъ|хь|Ӏ)/g);
       if (digraphMatches) lezScore += digraphMatches.length * 4;
 
-      const ruOnlyMatches = norm.match(/[ыщъё]/g);
+      const ruOnlyMatches = norm.match(/[ыщё]/g);
       if (ruOnlyMatches) ruScore += ruOnlyMatches.length * 3;
 
       const tokens = norm.split(/[^а-яёӀ]+/).filter(Boolean);
@@ -1362,7 +1212,7 @@
           lezScore += 3;
         } else if (RU_COMMON_WORDS.has(tok)) {
           ruScore += 3;
-        } else if (tok.length >= 3 && state.wordMap.has(tok)) {
+        } else if (tok.length >= 3 && lookupLezgianToken(tok)) {
           lezScore += 2;
         }
       }
@@ -1556,26 +1406,21 @@
       const query = searchEl.value.trim();
       if (!query) {
         clearTimeout(autoTranslateTimer);
-        if (state.translation.status !== "idle" || state.translation.forceAi || state.translation.dirLocked) {
+        if (state.translation.status !== "idle" || state.translation.forceAi) {
           cancelPendingTranslation();
-          state.translation = { query: "", dir: "ru-lez", dirLocked: false, result: "", status: "idle", error: "", stage: "", forceAi: false };
+          state.translation = { query: "", dir: "ru-lez", result: "", status: "idle", error: "", errorDetail: "", stage: "", forceAi: false };
         }
         panel.classList.add("hidden");
         return;
       }
 
-      if (query !== state.translation.query && (state.translation.status !== "idle" || state.translation.forceAi || state.translation.dirLocked)) {
+      if (query !== state.translation.query && (state.translation.status !== "idle" || state.translation.forceAi)) {
         cancelPendingTranslation();
-        state.translation = { query: "", dir: "ru-lez", dirLocked: false, result: "", status: "idle", error: "", stage: "", forceAi: false };
+        state.translation = { query: "", dir: "ru-lez", result: "", status: "idle", error: "", errorDetail: "", stage: "", forceAi: false };
       }
 
       const t = I18N[state.uiLang];
       const useAi = shouldUseAiMode(query, state.filtered.length);
-      const titleEl = document.getElementById("ov-title");
-      const subEl = document.getElementById("ov-subtitle");
-      const dirBtn = document.getElementById("btn-ov-dir");
-      const dirLabel = document.getElementById("ov-dir-label");
-      const actionBtn = document.getElementById("btn-ov-action");
       const dictBody = document.getElementById("ov-dict-body");
       const aiBody = document.getElementById("ov-ai-body");
 
@@ -1585,12 +1430,6 @@
           return;
         }
         panel.classList.remove("hidden");
-        titleEl.textContent = t.ovDictTitle;
-        subEl.textContent = t.ovDictSubtitle;
-        dirBtn.classList.add("hidden");
-        actionBtn.className = "ov-btn-ghost";
-        actionBtn.disabled = false;
-        actionBtn.textContent = t.ovAskAi;
         dictBody.innerHTML = renderDictionarySummaryHtml(query, state.filtered);
         dictBody.classList.remove("hidden");
         aiBody.classList.add("hidden");
@@ -1601,36 +1440,24 @@
       dictBody.classList.add("hidden");
       aiBody.classList.remove("hidden");
 
-      const activeDir = (state.translation.dirLocked && state.translation.query === query)
-        ? state.translation.dir
-        : detectTranslationDirection(query);
+      const activeDir = detectTranslationDirection(query);
       if (state.translation.query !== query) {
         state.translation.dir = activeDir;
       }
 
-      titleEl.textContent = t.ovAiTitle;
-      subEl.textContent = t.ovAiSubtitle;
-      dirBtn.classList.remove("hidden");
-      dirBtn.title = t.ovSwapTitle;
-      dirLabel.textContent = activeDir === "lez-ru" ? t.ovDirLezRu : t.ovDirRuLez;
-
       const isLoading = state.translation.status === "loading";
-      actionBtn.className = "ov-btn-primary";
-      actionBtn.disabled = isLoading;
-      actionBtn.textContent = isLoading
-        ? t.ovTranslating
-        : (state.translation.status === "error" ? t.ovRetry : t.ovTranslate);
+      const isError = state.translation.status === "error" && state.translation.query === query;
 
-      document.getElementById("ov-ai-source").textContent = query;
       document.getElementById("btn-ov-copy").textContent = t.ovCopy;
+      document.getElementById("btn-ov-retry").textContent = t.ovRetry;
       document.getElementById("ov-ai-words-label").textContent = t.ovWordsHeading;
-      document.getElementById("ov-ai-footer").textContent = t.ovAiFooter;
 
       const skelEl = document.getElementById("ov-ai-skeleton");
       const stageEl = document.getElementById("ov-ai-stage");
       const resWrap = document.getElementById("ov-ai-result-wrap");
       const resEl = document.getElementById("ov-ai-result");
       const errEl = document.getElementById("ov-ai-error");
+      const errTextEl = document.getElementById("ov-ai-error-text");
 
       skelEl.classList.toggle("hidden", !isLoading);
       stageEl.textContent = state.translation.stage === "queued" ? t.ovQueued : t.ovTranslating;
@@ -1639,7 +1466,6 @@
       resWrap.classList.toggle("hidden", !isComplete);
       resEl.textContent = isComplete ? state.translation.result : "";
 
-      const isError = state.translation.status === "error" && state.translation.query === query;
       errEl.classList.toggle("hidden", !isError);
       if (isError) {
         let msg = state.translation.error === "offline" ? t.ovOffline
@@ -1649,7 +1475,7 @@
         if (state.translation.errorDetail && state.translation.error !== "offline") {
           msg += ` (${state.translation.errorDetail})`;
         }
-        errEl.textContent = msg;
+        errTextEl.textContent = msg;
       }
 
       const wordsWrap = document.getElementById("ov-ai-words-wrap");
@@ -1663,43 +1489,6 @@
         wordsEl.innerHTML = "";
         wordsWrap.classList.add("hidden");
       }
-    }
-
-    function handleOverviewAction() {
-      const searchEl = document.getElementById("dict-search");
-      const query = searchEl ? searchEl.value.trim() : "";
-      if (!query) return;
-      if (!shouldUseAiMode(query, state.filtered.length)) {
-        state.translation.forceAi = true;
-        state.translation.query = query;
-        syncOverviewPanel();
-        void translateSearchQuery(false);
-      } else {
-        void translateSearchQuery(state.translation.status === "error" || state.translation.status === "complete");
-      }
-    }
-
-    function swapTranslationDirection() {
-      const searchEl = document.getElementById("dict-search");
-      const query = searchEl ? searchEl.value.trim() : "";
-      if (!query) return;
-      const curDir = (state.translation.dirLocked && state.translation.query === query)
-        ? state.translation.dir
-        : detectTranslationDirection(query);
-      const nextDir = curDir === "ru-lez" ? "lez-ru" : "ru-lez";
-      cancelPendingTranslation();
-      state.translation = {
-        query,
-        dir: nextDir,
-        dirLocked: true,
-        result: "",
-        status: "idle",
-        error: "",
-        stage: "",
-        forceAi: true
-      };
-      syncOverviewPanel();
-      void translateSearchQuery(false);
     }
 
     async function copyAiTranslation() {
@@ -1882,9 +1671,7 @@
       const query = searchEl ? searchEl.value.trim() : "";
       if (!query || !shouldUseAiMode(query, state.filtered.length)) return;
 
-      const dir = (state.translation.dirLocked && state.translation.query === query)
-        ? state.translation.dir
-        : detectTranslationDirection(query);
+      const dir = detectTranslationDirection(query);
 
       const cacheKey = `${dir}:${query}`;
       if (!forceRefresh && translationCache.has(cacheKey)) {
@@ -1892,10 +1679,10 @@
         state.translation = {
           query,
           dir,
-          dirLocked: state.translation.dirLocked && state.translation.query === query,
           result: translationCache.get(cacheKey),
           status: "complete",
           error: "",
+          errorDetail: "",
           stage: "",
           forceAi: state.translation.forceAi
         };
@@ -1908,10 +1695,10 @@
         state.translation = {
           query,
           dir,
-          dirLocked: state.translation.dirLocked && state.translation.query === query,
           result: "",
           status: "error",
           error: "offline",
+          errorDetail: "",
           stage: "",
           forceAi: state.translation.forceAi
         };
@@ -1932,10 +1719,10 @@
       state.translation = {
         query,
         dir,
-        dirLocked: state.translation.dirLocked && state.translation.query === query,
         result: "",
         status: "loading",
         error: "",
+        errorDetail: "",
         stage: "translating",
         forceAi: state.translation.forceAi
       };
@@ -3085,15 +2872,15 @@
         const trimmed = nextQuery.trim();
         state.query = nextQuery;
         clearTimeout(autoTranslateTimer);
-        if (trimmed !== state.translation.query && (state.translation.status !== "idle" || state.translation.forceAi || state.translation.dirLocked)) {
+        if (trimmed !== state.translation.query && (state.translation.status !== "idle" || state.translation.forceAi)) {
           cancelPendingTranslation();
           state.translation = {
             query: "",
             dir: "ru-lez",
-            dirLocked: false,
             result: "",
             status: "idle",
             error: "",
+            errorDetail: "",
             stage: "",
             forceAi: false
           };
